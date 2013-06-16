@@ -3,7 +3,7 @@ The following diagram explains the core components of Genie, and its two classes
 [[genie-arch.png|width=600px]]
 
 Genie itself is built on top of Netflix OSS. At its core, Genie uses the following components:
-* [Karyon](https://github.com/Netflix/karyon) which provides bootstrapping, runtime insights, diagnostics, and various cloud-ready hooks,
+* [Karyon](https://github.com/Netflix/karyon), which provides bootstrapping, runtime insights, diagnostics, and various cloud-ready hooks,
 * [Eureka](https://github.com/Netflix/Eureka), which provides service registration and discovery,
 * [Ribbon](https://github.com/Netflix/Ribbon), which provides Eureka integration, and client-side load-balancing for REST-ful interprocess communication,
 * [Servo](https://github.com/Netflix/Servo), which enables exporting metrics, registering them with JMX (Java Management Extensions), and publishing them to external monitoring systems such as Amazon's CloudWatch.
