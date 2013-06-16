@@ -3,9 +3,9 @@ The following diagram explains the core components of Genie, and its two classes
 [[genie-arch.png|width=600px]]
 
 Genie itself is built on top of Netflix OSS. At its core, Genie uses the following components:
-* [Karyon](https://github.com/Netflix/karyon) for bootstrapping, runtime insights, diagnostics, and cloud-ready hooks
-* [Eureka](https://github.com/Netflix/Eureka), which provides service registration and discovery
-* [Ribbon](https://github.com/Netflix/Ribbon), which provides Eureka integration, and client-side load-balancing for REST-ful interprocess communication
+* [Karyon](https://github.com/Netflix/karyon) which provides bootstrapping, runtime insights, diagnostics, and various cloud-ready hooks,
+* [Eureka](https://github.com/Netflix/Eureka), which provides service registration and discovery,
+* [Ribbon](https://github.com/Netflix/Ribbon), which provides Eureka integration, and client-side load-balancing for REST-ful interprocess communication,
 * [Servo](https://github.com/Netflix/Servo), which enables exporting metrics, registering them with JMX (Java Management Extensions), and publishing them to external monitoring systems such as Amazon's CloudWatch.
 
 Genie can be cloned from GitHub, built, and deployed into a container such as Tomcat. But it is not of much use unless someone (viz. an administrator) registers a Hadoop cluster with it. Registration of a cluster with Genie is as follows. Hadoop administrators spin up a Hadoop cluster, and upload the Hadoop and Hive configurations for this cluster (*-site.xml’s) to S3. Next, they discover a Genie instance via Eureka, and make a REST-ful call to register a cluster configuration using a unique id, and a non-unique name. Further, they annotate the cluster with a few properties - e.g. that it supports “sla” jobs, and the “prod” metastore. Multiple incarnations of the same cluster can have the same name, but have different id’s, and different configurations on S3. After a cluster has been registered, this Genie is now ready to grant wishes to its end-users - just as long as their wishes are to submit Hadoop jobs, Hive jobs, or Pig jobs!
