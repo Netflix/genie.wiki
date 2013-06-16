@@ -1,6 +1,6 @@
 The following diagram explains the core components of Genie, and its two classes of users - Hadoop administrators, and end-users.
 
-[[genie-arch.png]]
+[[genie-arch.png|width=600px]]
 
 Genie itself is built on top of Netflix OSS. At its core, Genie uses Karyon for bootstrapping, runtime insights, diagnostics, and cloud-ready hooks such as Eureka, which provides service registration and discovery. It uses Ribbon, which provides Eureka integration, and client-side load-balancing for REST-ful interprocess communication. Finally, it uses Servo, which enables exporting metrics, registering them with JMX (Java Management Extensions), and publishing them to external monitoring systems such as Amazon's CloudWatch.
 
@@ -10,4 +10,4 @@ End-users use the Genie client to launch and monitor Hadoop jobs. The client int
 
 Genie creates a new working directory for each job, stages all the dependencies (including Hadoop, Hive and Pig configurations for the chosen cluster), and then forks off a Hadoop client process from that working directory. It then returns a job ID, which can used by the clients to query for status, and also to get an output URI, which is browsable during and after job execution (see below). Users can monitor the standard output and error, and also look at Hive and Pig logs, if anything went wrong.
 
-[[genie-output-annotated.png]]
+[[genie-output-annotated.png|width=600px]]
