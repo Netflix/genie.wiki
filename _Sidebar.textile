@@ -2,9 +2,9 @@
 * [[How Genie Works]]
 * [[Getting Started]]
 * [[Customization & Advanced Options]]
-* User Guide
+* *User Guide*
 ** [[Configuration Service]]
 ** [[Execution Service]]
 * [[How to Contribute]]
 * [[FAQ]]
-* API (Javadocs)
+* *API (Javadocs)*
