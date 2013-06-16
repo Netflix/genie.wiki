@@ -1,4 +1,4 @@
 * [[Home]]
 * [[Getting Started]]
-* [[How to contribute]]
+* [[How to Contribute]]
 * [[FAQ]]
