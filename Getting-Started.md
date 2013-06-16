@@ -47,6 +47,5 @@ Out of the box, you can browse to two URL's:
 
 You can also run the Python end-to-end tests for the configuration and execution services inside genie-web/src/test/python/config and genie-web/src/test/python/jobs respectively.
 
-But to be able to actually run any jobs, you will have to launch and register a cluster with the configuration service.
-
+But to be able to actually run any jobs, you will have to launch and register a cluster with the [[Configuration Service]]. Please be sure to also read [[How Genie Works]].
 
