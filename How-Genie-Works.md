@@ -1,4 +1,4 @@
-The following diagram explains the core components of Genie, and its two classes of users - Hadoop administrators, and end-users.
+The following diagram explains the core components of Genie, and its two classes of Hadoop users - administrators, and end-users.
 
 [[genie-arch.png|width=600px]]
 
