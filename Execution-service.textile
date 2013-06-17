@@ -93,3 +93,17 @@ The _jobInfo_ may be a list if there are more than one results matching the requ
 * *outputURI*: the listing of the job working directory, which includes the stdout and stderr - this is ephemeral, and will be routinely cleaned up (retention is currently set to 3 days)
 * *archiveLocation*: all job dependencies and logs will be archived to this location (if archiving is set up), *after* the job is complete
 * *status*: an enum, which can be INIT, RUNNING, SUCCEEDED, KILLED, or FAILED.
+
+h2. Service Return Codes
+
+Return codes follows typical HTTP return codes
+
+| Return Code | Message |
+| 200 | Request successful |
+| 400 | Request has failed some validation |
+| 402 | No cluster was found to satisfy user params |
+| 404 | Requested resource does not exist |
+| 409 | Conflict - requested resource already exists |
+| 500 | Unexpected exception occurred |
+| 503 | Server is overloaded - clients should backoff and retry |
+
