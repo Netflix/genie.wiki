@@ -113,6 +113,10 @@ Return codes follows typical HTTP return codes
 | 500 | Unexpected exception occurred |
 | 503 | Server is overloaded - clients should backoff and retry |
 
+h2. Clients
+
+*TODO*
+
 h2. Best Practices
 
 h3. Use of Standard Output
