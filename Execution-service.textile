@@ -16,10 +16,10 @@ jobName=HIVE% |
 * Page size is min(limit, 1024). 
 * Status can be INIT, RUNNING, SUCCEEDED, KILLED, or FAILED. 
 * Both jobID and jobName are filters, and can take SQL "like" expressions | A list of JobInfo objects that satisfy the filter criteria |
-| Submit a job | POST | genie/v0/jobs (XML/JSON) | Submit a job to Execution Service. See below for the input parameters. | A JobInfo object for the newly created job. |
+| Submit a job | POST | genie/v0/jobs | Submit a job to Execution Service. See below for the input parameters. | A JobInfo object for the newly created job. |
 | Kill a job | DEL | genie/v0/jobs/jobID | Kill a running job using its jobID | Final JobStatus object, if the operation was successful |
 
-Parameters for job submission depend on job type, and are as follows:
+Genie supports requests and responses in XML and JSON format. Parameters for job submission depend on job type, and are as follows:
 
 | *Parameters* | *Details* |
 | jobID | Job ID, as specified by the client. If a client doesn't specify it, the services generates one automatically (*optional*) |
@@ -78,8 +78,8 @@ A typical JSON response looks like this:
             "jobID" : "83ebe48d-252b-4a4c-afbe-b2a68a87728c",
             "jobName" : "MY_PIG_JOB",
             "jobType" : "PIG",
-            "killURI" : "http://ec2-107-22-19-196.compute-1.amazonaws.com:7001/genie/v0/jobs/83ebe48d-252b-4a4c-afbe-b2a68a87728c",
-            "outputURI" : "http://ec2-107-22-19-196.compute-1.amazonaws.com:7001/genie-jobs/83ebe48d-252b-4a4c-afbe-b2a68a87728c",
+            "killURI" : "http://GENIE_INSTANCE:7001/genie/v0/jobs/83ebe48d-252b-4a4c-afbe-b2a68a87728c",
+            "outputURI" : "http://GENIE_INSTANCE:7001/genie-jobs/83ebe48d-252b-4a4c-afbe-b2a68a87728c",
             "processHandle" : 24846,
             "schedule" : "ADHOC",
             "startTime" : 1330110619735,
