@@ -93,7 +93,7 @@ A typical JSON response looks like this:
 The _jobInfo_ may be a list if there are more than one results matching the request. Important fields are:
 * *jobID*: the ID for the job, which is required for querying job information and status
 * *outputURI*: the listing of the job working directory, which includes the stdout and stderr - this is ephemeral, and will be routinely cleaned up (retention is currently set to 3 days)
-* *archiveLocation*: all job dependencies and logs will be archived to this location (if archiving is set up), *after* the job is complete
+* *archiveLocation*: all job dependencies and logs will be archived to this location (if archiving is set up), after the job is complete
 * *status*: an enum, which can be INIT, RUNNING, SUCCEEDED, KILLED, or FAILED.
 
 h2. Service Return Codes
