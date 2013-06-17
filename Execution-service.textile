@@ -1,0 +1,95 @@
+The following table describes the various operations supported by the Execution Service:
+
+| *Function* | *Request* | *Resource* | *Description* | *Return Values* |
+| Get job information | GET | genie/v0/jobs/jobID | Get information about a particular job using its jobID | JobInfo object, if there is a match. |
+| Filter jobs | GET | genie/v0/jobs?userName=foo&jobType=PIG&
+limit=10&page=0&status=RUNNING&
+jobID=bb%&jobName=HIVE% | 
+* Gets all jobs for the given criteria, in desc order by update time. 
+* If page number is not used, first (0th) page is always returned. 
+* Page size is min(limit, 1024). 
+* Status can be INIT, RUNNING, SUCCEEDED, KILLED, or FAILED. 
+* Both jobID and jobName are filters, and can take SQL "like" expressions | A list of JobInfo objects that satisfy the filter criteria |
+| Submit a job | POST | genie/v0/jobs (XML/JSON) | Submit a job to Execution Service. See below for the input parameters. | A JobInfo object for the newly created job. |
+| Kill a job | DEL | genie/v0/jobs/jobID | Kill a running job using its jobID | Final JobStatus object, if the operation was successful |
+
+Parameters for job submission depend on job type, and are as follows:
+
+| *Parameters* | *Details* |
+| jobID | Job ID, as specified by the client. If a client doesn't specify it, the services generates one automatically (*optional*) |
+| jobName | Human readable job name (*optional*) |
+| jobType | HIVE, PIG or HADOOP (*required*) |
+| schedule | ADHOC, SLA or BONUS (*required*) - jobs will be scheduled on different clusters depending on this |
+| configuration | PROD, TEST or UNITTEST- depending on the data you would like to process (*required*) |
+| clusterName | Name of a cluster as registered, if a user wants jobs to go to a specific cluster - if this is specified, Genie won't use the schedule to route jobs. If there is more than one cluster with the same name, Genie will pick one randomly (*optional*) |
+| clusterId | Unique ID of a registered cluster, if a user wants jobs to be pinned to a unique cluster. This is more specific than the clusterName (*optional*) |
+| userName | The user who is submitting this job - jobs will be run as this user (*required*) |
+| groupName | Group name for the user, e.g. netflix. If not specified, group "hadoop" is used. Jobs will be run using this group (*optional*) |
+| userAgent | e.g. UC4, Laptop, UI, etc - only used to tag jobs, and nothing else (*optional*) |
+| cmdArgs | e.g. -jar hadoop-0.20.0-examples.jar wordcount <in-dir> <out-dir>, or -hiveconf ... (*required*) |
+| pigVersion or hiveVersion | Version of Pig or Hive to use. If not specified, the cluster default is used. Versions are trimmed to the 3 significant digits after the first period - e.g. 0.X.Y.Z (*optional*) |
+| pigConfigId or hiveConfigId | A unique ID to pin to a specific Pig or Hive config ID, for any reason (*optional*) |
+| fileDependencies | CSV with locations of jar files, scripts, etc in S3 (*optional*) - in this version, the file names can't contain commas. File URLs should be of the form "s3://" or "s3n://" |
+
+The Execution Service will use the job type, configuration and schedule to automatically map user jobs to specific clusters, based on the configuration specified by the Configuration Service.
+
+Unless otherwise specified, all strings have a 255 character limit.
+
+A sample request in JSON format to run a Hive job looks like this:
+```
+{
+"jobInfo": {
+    "jobName": "MY_PIG_JOB",
+    "userName" : "skrishnan",
+    "groupName" : "netflix",
+    "userAgent" : "laptop",
+    "jobType": "PIG",
+    "configuration": "PROD",
+    "schedule": "ADHOC",
+    "cmdArgs":"-f pig.q",
+    "fileDependencies":"s3://MY_BUCKET/skrishnan/pig.q"
+  }
+}
+```
+
+You can also submit a request in XML format - but be sure to wrap the XML within a <request\> tag.
+
+The default response is in XML format, unless you add a HTTP header:
+```
+'Accept': 'application/json'
+```
+
+A typical JSON response looks like this:
+```
+{
+    "jobs" : {
+        "jobInfo" : {
+            "cmdArgs" : "-f pig.q",
+            "configuration" : "PROD",
+            "fileDependencies" : "s3://MY_BUCKET/skrishnan/pig.q",
+            "finishTime" : 0,
+            "groupName" : "netflix",
+            "jobID" : "83ebe48d-252b-4a4c-afbe-b2a68a87728c",
+            "jobName" : "MY_PIG_JOB",
+            "jobType" : "PIG",
+            "killURI" : "http://ec2-107-22-19-196.compute-1.amazonaws.com:7001/genie/v0/jobs/83ebe48d-252b-4a4c-afbe-b2a68a87728c",
+            "outputURI" : "http://ec2-107-22-19-196.compute-1.amazonaws.com:7001/genie-jobs/83ebe48d-252b-4a4c-afbe-b2a68a87728c",
+            "processHandle" : 24846,
+            "schedule" : "ADHOC",
+            "startTime" : 1330110619735,
+            "status" : "RUNNING",
+            "statusMsg" : "Job is running",
+            "updateTime" : 1330110619770,
+            "userAgent" : "laptop",
+            "userName" : "skrishnan"
+        }
+    },
+"message" : "Returning job information for: 83ebe48d-252b-4a4c-afbe-b2a68a87728c"
+}
+```
+
+The _jobInfo_ may be a list if there are more than one results matching the request. Important fields are:
+* *jobID*: the ID for the job, which is required for querying job information and status
+* *outputURI*: the listing of the job working directory, which includes the stdout and stderr - this is ephemeral, and will be routinely cleaned up (retention is currently set to 3 days)
+* *archiveLocation*: all job dependencies and logs will be archived to this location (if archiving is set up), *after* the job is complete
+* *status*: an enum, which can be INIT, RUNNING, SUCCEEDED, KILLED, or FAILED.
