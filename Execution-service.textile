@@ -4,9 +4,13 @@ The following table describes the various operations supported by the Execution 
 
 | *Function* | *Request* | *Resource* | *Description* | *Return Values* |
 | Get job information | GET | genie/v0/jobs/jobID | Get information about a particular job using its jobID | JobInfo object, if there is a match. |
-| Filter jobs | GET | genie/v0/jobs?userName=foo&jobType=PIG&
-limit=10&page=0&status=RUNNING&
-jobID=bb%&jobName=HIVE% | 
+| Filter jobs | GET | genie/v0/jobs?userName=foo&
+jobType=PIG&
+limit=10&
+page=0&
+status=RUNNING&
+jobID=bb%&
+jobName=HIVE% | 
 * Gets all jobs for the given criteria, in desc order by update time. 
 * If page number is not used, first (0th) page is always returned. 
 * Page size is min(limit, 1024). 
