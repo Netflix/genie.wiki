@@ -1,3 +1,5 @@
+h2. Service API
+
 The following table describes the various operations supported by the Execution Service:
 
 | *Function* | *Request* | *Resource* | *Description* | *Return Values* |
@@ -107,3 +109,74 @@ Return codes follows typical HTTP return codes
 | 500 | Unexpected exception occurred |
 | 503 | Server is overloaded - clients should backoff and retry |
 
+h2. Best Practices
+
+h3. Use of Standard Output
+
+Even though you can run "select \*"-type queries which generate results in the standard output, it is not encouraged if those queries are likely to generate lots of data (greater than a few MB). This is because the standard output gets written to an ephemeral partition on an instance on the cloud, and there are no guarantees about its availability. Instead, if your queries generate lots of data, you should use "insert overwrite" into an S3 location.
+
+h3. Idempotency for Jobs
+
+The Execution Service can trigger Hadoop/Hive/Pig jobs which may write to tables or S3 paths - re-running the same jobs may lead to inconsistencies. One scenario that can lead to inconsistencies is if a client makes a REST call and dies before receiving a response.
+
+To avoid this scenario, clients can generate a unique ID and pass it to the Execution Service along with their request. If a job is already running with this ID, the Execution Service will not rerun it and simply return an HTTP 409 error (for conflict).
+
+h3. User and Group Names for Job Submission
+
+The *userName* parameter is required for job submissions - jobs will be run as the specified user. The *groupName* is optional - but a default of *hadoop* is used if the groupName is not provided.
+
+h3. Command-line Arguments
+
+If you have quotes in your command-line arguments, you have to escape it. An example of a valid JSON payload string with quotes in the command-line arguments is as follows:
+```
+{
+"jobInfo": {
+    "jobName": "MY_HIVE_JOB",
+    "userName" : "skrishnan",
+    "groupName" : "netflix",
+    "userAgent" : "laptop",
+    "jobType": "HIVE",
+    "configuration": "PROD",
+    "schedule": "ADHOC",
+    "cmdArgs": "-e \\"use default; show tables\\""
+  }
+}
+```
+
+h3. Return Values
+
+Within a response, the jobInfo element in JSON will either be a singleton object or an array, depending on the number of jobInfo elements returned - this has to be parsed on the client side. Although this behavior is less than ideal, it is consistent with services such as Eureka.
+
+Singleton jobInfo response looks like this:
+```
+"jobInfo" : {
+...
+}
+```
+
+An array of jobInfos look like this:
+```
+"jobInfo" : [{
+    ...
+  }, {
+    ...
+  }
+]
+```
+
+h3. Job Destruction
+
+Job destruction also behaves differently depending on the type of job being launched:
+* *Hive*: the hive script and all running MapReduce jobs are killed cleanly.
+* *Pig*: the Pig script is killed, but running MapReduce jobs are not killed for pig version 0.9 - however, they are indeed killed for version 0.11 (due to [JIRA|https://issues.apache.org/jira/browse/PIG-604]).
+* *Hadoop jobs*: it simply kills the job client - running MapReduce jobs are not killed. Running MapReduce jobs will have to be killed by hand.
+
+h3. Job Latency
+
+Is the job execution any slower if you run the same query via Genie - as opposed to running it on the hive prompt on the query cluster? The answer is yes - by a few seconds. This is because all the job dependencies have to be uploaded/download from S3, and job logs have to be archived to S3 after job submission is complete. Users will notice this on adhoc queries (e.g. via the UI), but it shouldn't be be a significant overhead for batch/scheduled jobs.
+
+h3. Where Are My Logs?
+
+Look inside the outputURI of the job. All the MapReduce job status information (% mappers/reducers done) ends up in the standard error log. If you end up with a zero-byte stdout log and the job claims it is succeeded, you may just have run a query with no results - you can look into the stderr logs to confirm.
+
+In summary, you should look at the stderr logs for the status of a running job during execution (to figure out the % done).
