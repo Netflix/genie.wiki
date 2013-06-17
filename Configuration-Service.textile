@@ -81,3 +81,7 @@ Parameters for the hive/pig config include the following:
 | status | ACTIVE, DEPRECATED, INACTIVE - if you want Genie to manage lifecycle of configurations. Jobs will fail if they refer to an INACTIVE configuration (*optional*) |
 
 For a typical use case scenario, be sure to read [[How Genie Works]].
+
+h2. Clients
+
+*TODO*
