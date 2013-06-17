@@ -113,7 +113,7 @@ h2. Best Practices
 
 h3. Use of Standard Output
 
-Even though you can run "select \*"-type queries which generate results in the standard output, it is not encouraged if those queries are likely to generate lots of data (greater than a few MB). This is because the standard output gets written to an ephemeral partition on an instance on the cloud, and there are no guarantees about its availability. Instead, if your queries generate lots of data, you should use "insert overwrite" into an S3 location.
+Even though you can run "select *"-type queries which generate results in the standard output, it is not encouraged if those queries are likely to generate lots of data (greater than a few MB). This is because the standard output gets written to an ephemeral partition on an instance on the cloud, and there are no guarantees about its availability. Instead, if your queries generate lots of data, you should use "insert overwrite" into an S3 location.
 
 h3. Idempotency for Jobs
 
