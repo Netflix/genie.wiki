@@ -80,5 +80,4 @@ Parameters for the hive/pig config include the following:
 | user | The user name making the update/create request (*required*) |
 | status | ACTIVE, DEPRECATED, INACTIVE - if you want Genie to manage lifecycle of configurations. Jobs will fail if they refer to an INACTIVE configuration (*optional*) |
 
-A typical use case scenario is as follows: the cluster admin will create a cluster configuration (e.g. for cquery) to support a set of data types (e.g. prod and test) for a particular job type (e.g. adHoc). Furthermore, they will specify the Hive configs for the types of data types supported. When the Execution Service receives a request to run an adHoc job with prod data, it will query the ConfigurationService using an appropriate filter to receive the clusterID for the query cluster. It will then get all the configuration information for the query cluster from the ConfigurationService, and use that to launch a job.
-
+For a typical use case scenario, be sure to read [[How Genie Works]].
