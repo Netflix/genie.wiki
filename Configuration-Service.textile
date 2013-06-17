@@ -2,11 +2,14 @@ h2. Cluster Management API
 
 | *Function* | *Request* | *Resource* | *Description* | *Return Values* |
 | Get cluster config | GET | genie/v0/config/cluster/id | Gets the cluster configuration for a particular cluster | Cluster config, if there is a match |
-| Filter cluster config | GET | genie/v0/config/cluster?id=foo&
-name=cprod&
-status=XX&
-limit=M&
-page=N OR  | Gets the config based on the filter criteria | A list of cluster config objects that satisfy the filter criteria |
+| Filter cluster config | GET | genie/v0/config/cluster?
+id=foo&name=cprod&
+prod=true&test=false&unitTest=false&
+adHoc=true&sla=false&bonus=false&
+minUpdateTime=EPOCH_UTC_MS&
+maxUpdateTime=EPOCH_UTC_MS&
+status=XX&limit=M&
+page=N | Gets the config based on the filter criteria | A list of cluster config objects that satisfy the filter criteria |
 | Create cluster config | POST | genie/v0/config/cluster | Creates the config related to a particular cluster. See below for parameter details | A cluster config object that was created |
 | Update cluster config | PUT | genie/v0/config/cluster/id | Updates the config related to a particular cluster | The updated cluster configuration object |
 | Delete cluster config | DEL | genie/v0/config/cluster/id | Deletes the config related to a particular cluster, if it exists | The deleted cluster configuration |
