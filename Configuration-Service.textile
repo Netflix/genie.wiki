@@ -3,12 +3,18 @@ h2. Cluster Management API
 | *Function* | *Request* | *Resource* | *Description* | *Return Values* |
 | Get cluster config | GET | genie/v0/config/cluster/id | Gets the cluster configuration for a particular cluster | Cluster config, if there is a match |
 | Filter cluster config | GET | genie/v0/config/cluster?
-id=foo&name=cprod&
-prod=true&test=false&unitTest=false&
-adHoc=true&sla=false&bonus=false&
+id=CLUSTER_ID&
+name=CLUSTER_NAME&
+prod=true&
+test=false&
+unitTest=false&
+adHoc=true&
+sla=false&
+bonus=false&
 minUpdateTime=EPOCH_UTC_MS&
 maxUpdateTime=EPOCH_UTC_MS&
-status=XX&limit=M&
+status=CLUSTER_STATUS&
+limit=M&
 page=N | Gets the config based on the filter criteria | A list of cluster config objects that satisfy the filter criteria |
 | Create cluster config | POST | genie/v0/config/cluster | Creates the config related to a particular cluster. See below for parameter details | A cluster config object that was created |
 | Update cluster config | PUT | genie/v0/config/cluster/id | Updates the config related to a particular cluster | The updated cluster configuration object |
@@ -69,11 +75,11 @@ A createTime and updateTime are automatically generated when a config is created
 
 h2. Hive/Pig Config API
 
-Similarly, there is an API to manage Hive and Pig configs as well (with the cluster configs referring to the respective Hive and Pig config id's, as described above) at the following URLs: 
+Similarly, there is an API (GET, POST, PUT and DELETE) to manage Hive and Pig configs as well (with the cluster configs referring to the respective Hive and Pig config id's, as described above) at the following URLs: 
 * *Hive*: genie/v0/config/hive
 * *Pig*: genie/v0/config/pig
 
-Parameters for the hive/pig config include the following:
+New Hive/Pig configurations created via POST or PUT should include the following parameters:
 
 | *Parameters* | *Details* |
 | id | The UUID for the config - automatically generated, if not provided (*optional*) |
