@@ -3,8 +3,8 @@
 * [[Getting Started]]
 * [[Customization & Advanced Options]]
 * *User Guide*
-** [[Configuration Service]]
 ** [[Execution Service]]
+** [[Configuration Service]]
 * [[How to Contribute]]
 * [[FAQ]]
 * *API (Javadocs)*
