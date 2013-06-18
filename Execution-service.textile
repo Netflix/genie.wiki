@@ -115,7 +115,11 @@ Return codes follows typical HTTP return codes
 
 h2. Clients
 
-*TODO*
+You can use the genie-client jar (see [[Getting Started]] on how to set up dependencies in Maven, Ivy or others). 
+
+The _com.netflix.genie.client.ExecutionServiceClient_ provides APIs to submit, query and kill jobs. 
+
+The _com.netflix.genie.client.sample.ExecutionServiceSampleClient_ provides an example of a sample client using the above API.
 
 h2. Best Practices
 
