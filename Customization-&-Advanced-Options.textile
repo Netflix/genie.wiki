@@ -76,7 +76,7 @@ netflix.genie.server.janitor.sleep.ms=300000
 netflix.genie.server.janitor.zombie.delta.ms=1800000
 ```
 
-h2. Eureka Integration
+h2. Eureka Integration for Genie Server
 
 In the genie.properties, set the following property to false, and set up the eureka-client.properties
 ```
@@ -85,6 +85,23 @@ com.netflix.karyon.eureka.disable=true
 ```
 
 For more details on how to set up Eureka, please consult the "Eureka Wiki":https://github.com/Netflix/eureka/wiki.
+
+h2. Eureka Integration for Genie Clients
+
+For Genie clients, you need to add a _genieClient.properties_ to your CLASSPATH, with the following settings:
+```
+# Server's virtual address
+genieClient.ribbon.DeploymentContextBasedVipAddresses=genie.cloud.netflix.net:7001
+
+# Use Eureka/Discovery enabled load balancer
+genieClient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList
+```
+
+Also configure the eureka-client.properties as follows:
+```
+# Service URLs for the Eureka server
+eureka.serviceUrl.default=http://EUREKA_SERVER_HOST:7001/eureka/v2/
+```
 
 h2. Setting up Job Forwarding Between Nodes
 
