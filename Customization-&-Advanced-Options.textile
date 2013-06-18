@@ -83,7 +83,7 @@ com.netflix.karyon.eureka.disable=true
 
 For more details on how to set up Eureka, please consult the "Eureka Wiki":https://github.com/Netflix/eureka/wiki.
 
-h2. Setting up Auto Job Forwarding Between Instances
+h2. Setting up Job Forwarding Between Nodes
 
 Genie has a capability to automatically load-balance between nodes, if it has Eureka integration enabled. If you have Eureka integration enabled, review/update the following properties:
 ```
