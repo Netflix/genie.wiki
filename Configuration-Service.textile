@@ -94,4 +94,9 @@ For a typical use case scenario, be sure to read [[How Genie Works]].
 
 h2. Clients
 
-*TODO*
+You can use the genie-client jar (see [[Getting Started]] on how to set up dependencies in Maven, Ivy or others). 
+
+The _com.netflix.genie.client.ClusterConfigServiceClient_, _com.netflix.genie.client.HiveConfigServiceClient_, and _com.netflix.genie.client.PigConfigServiceClient_ provide APIs to perform CRUD (create, read, update, delete) operations for Cluster, Hive, and Pig configs respectively. 
+
+For examples of how to use these clients, please refer to the respective samples in the _com.netflix.genie.client.sample_ package.
+
