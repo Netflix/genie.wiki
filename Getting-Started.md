@@ -86,3 +86,24 @@ You can set the *SERVICE_BASE_URL* environment variable to point to your local T
 ```
 export SERVICE_BASE_URL=http://localhost:7001
 ```
+
+### Using Java Clients
+
+You can find binaries and dependency information for Maven, Ivy, Gradle, and others at [http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Ccom.netflix.genie).
+
+Example for Maven:
+
+```xml
+<dependency>
+    <groupId>com.netflix.genie</groupId>
+    <artifactId>genie-client</artifactId>
+    <version>0.20</version>
+</dependency>
+```
+and for Ivy:
+
+```xml
+<dependency org="com.netflix.genie" name="genie-client" rev="0.20" />
+```
+
+For more details on how to use the clients, refer to the clients section of [[Execution Service]] and [[Configuration Service]].
