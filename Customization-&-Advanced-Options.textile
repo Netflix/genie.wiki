@@ -81,7 +81,7 @@ In the genie.properties, set the following property to false, and set up the eur
 com.netflix.karyon.eureka.disable=true
 ```
 
-For more details on how to set up Eureka, please consult the [Eureka Wiki](https://github.com/Netflix/eureka/wiki)
+For more details on how to set up Eureka, please consult the "Eureka Wiki":https://github.com/Netflix/eureka/wiki.
 
 h2. Setting up Auto Job Forwarding Between Instances
 
