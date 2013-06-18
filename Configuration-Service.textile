@@ -88,6 +88,7 @@ New Hive/Pig configurations created via POST or PUT should include the following
 | s3PigProperties/s3HiveSiteXml | A pointer to the pig.properties or hive-site.xml respectively on S3 for Pig and Hive configurations (*required*) |
 | user | The user name making the update/create request (*required*) |
 | status | ACTIVE, DEPRECATED, INACTIVE - if you want Genie to manage lifecycle of configurations. Jobs will fail if they refer to an INACTIVE configuration (*optional*) |
+| {pigVersion, hiveVersion} | Version number of Pig or Hive for this configuration - if not specified, the default will be used (*optional*) |
 
 For a typical use case scenario, be sure to read [[How Genie Works]].
 
