@@ -1,4 +1,4 @@
-### Does Genie do any scheduling?
+### Is Genie really a scheduler?
 
 Genie is not a workflow scheduler, such as [Oozie](http://oozie.apache.org/). Genie’s unit of execution is a single Hadoop, Hive or Pig job. Genie doesn’t schedule or run workflows - in fact, we use an enterprise scheduler ([UC4](http://www.uc4.com)) at Netflix to run our ETL. Genie is not a task scheduler, such as the Hadoop fair share or capacity schedulers either. We think of Genie as a meta-scheduler, since it matches a user job to an appropriate cluster based on the job parameters, and cluster properties.
 
