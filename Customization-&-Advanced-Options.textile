@@ -102,3 +102,7 @@ netflix.genie.server.max.idle.host.threshold=27
 ```
 
 h2. Database Configuration
+
+By default, Genie uses "Derby":http://db.apache.org/derby/, which is not recommended for production use. At Netflix, we use MySQL ("RDS":http://aws.amazon.com/rds/) with "C3P0":http://www.mchange.com/projects/c3p0/ for connection pooling.
+
+You can look at genie-server/src/main/resources/META-INF/persistence-mysql.xml.template for an example on how to set up MySQL/C3P0.
