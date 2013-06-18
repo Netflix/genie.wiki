@@ -1,5 +1,3 @@
-### What is Genie?
-
 <p align="center">
 [[genie-logo_thumb.png|40px]]
 </p>
