@@ -1,3 +1,9 @@
+### Prerequisites
+
+Genie has the following prerequisites:
+* A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment,
+* Binary distributions of Hadoop, Hive, and Pig clients, including the command-line scripts that launch Hadoop, Hive, and Pig respectively. 
+
 ### Check out the source
 
 You should first fork the genie project to your own account 
