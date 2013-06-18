@@ -18,6 +18,9 @@ netflix.appinfo.port=7001
 # java home
 netflix.genie.server.java.home=/etc/alternatives/jre
 
+## Default Hadoop, Hive and Pig homes must be set
+## The defaults can be overridden for various versions
+
 # hadoop home for various versions
 netflix.genie.server.hadoop.home=/apps/hadoop/current
 netflix.genie.server.hadoop.1.0.home=/apps/hadoop/1.0
