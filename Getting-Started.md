@@ -7,6 +7,10 @@ $ git clone git@github.com:Netflix/genie.git
 $ cd genie/
 ```
 
+### Review Properties
+
+Please review the genie.properties (and genie-dev.properties) inside genie-web/src/main/resources/, and ensure that they are correct in your environment. To customize properties, please read: [[Customization & Advanced Options]].
+
 ### Build
 
 Genie uses Gradle for builds.
@@ -32,20 +36,47 @@ $ ./local_deploy.sh
 ```
 
 ### Run Tomcat
+
+Set CATALINA_OPTS for to tell [Archaius](https://github.com/Netflix/archaius) and [Eureka](https://github.com/Netflix/eureka), what properties to use:
+```
+$ export CATALINA_OPTS="-Darchaius.deployment.applicationId=genie -Darchaius.deployment.environment=dev -Deureka.environment=dev -Deureka.datacenter=ndc -Dnetflix.environment=dev -Dnetflix.datacenter=ndc"
+```
+
+Start up Tomcat as follows:
 ```
 $ $CATALINA_HOME/bin/startup.sh
 ```
 
 Note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [[Customization & Advanced Options]] to see how this can be configured.
 
-### Run/Test Genie
+By default, Genie uses a Derby database to maintain state, via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [[Customization & Advanced Options]] on how to set up another database back-end, such as MySQL.
+
+### Run Genie
 
 Out of the box, you can browse to two URL's:
 
 * Genie web console: http://localhost:7001
 * Genie/Karyon admin console: http://localhost:8077
 
-You can also run the Python end-to-end tests for the configuration and execution services inside genie-web/src/test/python/config and genie-web/src/test/python/jobs respectively.
-
 But to be able to actually run any jobs, you will have to launch and register a cluster with the [[Configuration Service]]. Please be sure to also read [[How Genie Works]].
 
+### Run Unit & End-to-end Tests
+
+Many core classes have JUnit-based unit-tests, and the REST-ful endpoints have PyUnit-based integration tests.
+
+The JUnit tests are inside *src/test/java* for the various sub-projects in the OSS repo. You can run them individually via Eclipse, but you should also run all of them together before deployment via Ant as follows:
+```
+$ ./gradlew test
+```
+
+The PyUnit-based end-to-end tests are inside *genie-web/src/test/python/*. They are organized as follows:
+* *config*: tests for hive/pig/cluster configuration service
+* *jobs*: tests for the API exposed by the job execution service
+* *utils*: common utility classes shared by all tests, and some utilities that help in red-black pushes.
+
+You can run each of them independently, e.g. *cd test/python/config; python clusterConfigTest.py*. You will need to either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [[Customization & Advanced Options]] on how to customize it).
+
+You can set the *SERVICE_BASE_URL* environment variable to point to your local Tomcat installation as follows:
+```
+export SERVICE_BASE_URL=http://localhost:7001
+```
