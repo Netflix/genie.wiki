@@ -53,7 +53,7 @@ Start up Tomcat as follows:
 $ $CATALINA_HOME/bin/startup.sh
 ```
 
-Note that by default, it is assumed that Tomcat is running on port 8080. Please refer to [[Customization & Advanced Options]] to see how this can be configured.
+Note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [[Customization & Advanced Options]] to see how this can be configured.
 
 By default, Genie uses a Derby database to maintain state, via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [[Customization & Advanced Options]] on how to set up another database back-end, such as MySQL.
 
@@ -61,7 +61,7 @@ By default, Genie uses a Derby database to maintain state, via OpenJPA. You can 
 
 Out of the box, you can browse to two URL's:
 
-* Genie web console: http://localhost:8080
+* Genie web console: http://localhost:7001
 * Genie/Karyon admin console: http://localhost:8077
 
 But to be able to actually run any jobs, you will have to launch and register a cluster with the [[Configuration Service]]. Please be sure to also read [[How Genie Works]].
