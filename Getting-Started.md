@@ -106,4 +106,4 @@ and for Ivy:
 <dependency org="com.netflix.genie" name="genie-client" rev="0.20" />
 ```
 
-For more details on how to use the clients, refer to the clients section of [[Execution Service]] and [[Configuration Service]].
+For more details on how to use the clients, refer to the clients section of [Execution Service](https://github.com/Netflix/genie/wiki/Execution-service#clients) and [Configuration Service](https://github.com/Netflix/genie/wiki/Configuration-Service#clients).
