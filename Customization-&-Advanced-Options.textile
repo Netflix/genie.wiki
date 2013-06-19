@@ -127,3 +127,14 @@ h2. Database Configuration
 By default, Genie uses "Derby":http://db.apache.org/derby/, which is not recommended for production use. At Netflix, we use MySQL ("RDS":http://aws.amazon.com/rds/) with "C3P0":http://www.mchange.com/projects/c3p0/ for connection pooling.
 
 You can look at genie-server/src/main/resources/META-INF/persistence-mysql.xml.template for an example on how to set up MySQL/C3P0.
+
+h2. Running Jobs as another User
+
+Genie runs jobs as the user and group specified using the HADOOP_USER_NAME environment variable. If you are running Genie on an instance that doesn't have the users/groups, this is likely to fail. If you are comfortable, you may have Genie add users if they don't exist already. You can do so by uncommenting the following lines in the joblauncher.sh. Note that the user running Genie must be a sudoer for this to work.
+
+```
+# Uncomment the following if you want Genie to create users if they don't exist already
+# echo "Create user.group $HADOOP_USER_NAME.$HADOOP_GROUP_NAME, if it doesn't exist already"
+# sudo groupadd $HADOOP_GROUP_NAME
+# sudo useradd $HADOOP_USER_NAME -g $HADOOP_GROUP_NAME
+```
