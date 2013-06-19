@@ -78,6 +78,29 @@ netflix.genie.server.janitor.sleep.ms=300000
 netflix.genie.server.janitor.zombie.delta.ms=1800000
 ```
 
+h2. Browsing Output Directories in Tomcat
+
+You can use the Execution Service API to get an outputURI for a Genie job, but you will have to enable directory browsing on Tomcat to be able to actually browse the directory. You can do so by updating the _conf/web.xml_ inside Tomcat as follows:
+```
+    <servlet>
+        <servlet-name>default</servlet-name>
+        <servlet-class>org.apache.catalina.servlets.DefaultServlet</servlet-class>
+        ....
+        <init-param>
+            <param-name>listings</param-name>
+            <param-value>true</param-value>
+        </init-param>
+    </servlet>
+```
+
+You can also use XSLT to make the directory listing prettier. For example, you can use the XSLT template in genie-web/conf/system/apps/tomcat/conf/listings.xsl by adding the following lines above:
+```
+       <init-param>
+            <param-name>globalXsltFile</param-name>
+            <param-value>PATH/TO/listings.xsl</param-value>
+        </init-param>
+```
+
 h2. Eureka Integration for Genie Server
 
 In the genie.properties, set the following property to false, and set up the eureka-client.properties
