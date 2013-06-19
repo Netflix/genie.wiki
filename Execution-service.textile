@@ -121,7 +121,7 @@ The _com.netflix.genie.client.ExecutionServiceClient_ provides APIs to submit, q
 
 The _com.netflix.genie.client.sample.ExecutionServiceSampleClient_ provides an example of a sample client using the above API.
 
-For Eureka integration, refer to [[Customization-&-Advanced-Options#eureka-integration-for-genie-clients]].
+For Eureka integration, refer to [[Customization-&-Advanced-Options]].
 
 h2. Best Practices
 
