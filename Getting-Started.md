@@ -94,6 +94,8 @@ For the tests in the jobs directory, you will also have to upload test scripts t
 export GENIE_TEST_PREFIX=s3://MY_TEST_BUCKET/my_test_prefix
 ```
 
+All tests in the jobs directory also assume that a Hadoop cluster has been spun up and registered with the Configuration Service.
+
 ### Using Java Clients
 
 You can find binaries and dependency information for Maven, Ivy, Gradle, and others at [http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Ccom.netflix.genie).
