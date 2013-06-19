@@ -80,7 +80,9 @@ The PyUnit-based end-to-end tests are inside *genie-web/src/test/python/*. They 
 * *jobs*: tests for the API exposed by the job execution service
 * *utils*: common utility classes shared by all tests, and some utilities that help in red-black pushes.
 
-You can run each of them independently, e.g. *cd test/python/config; python clusterConfigTest.py*. You will need to either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [[Customization & Advanced Options]] on how to customize it).
+You can run each of them independently, e.g. *cd test/python/config; python clusterConfigTest.py*. 
+
+You will need to either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [[Customization & Advanced Options]] on how to customize it).
 
 You can set the *SERVICE_BASE_URL* environment variable to point to your local Tomcat installation as follows:
 ```
