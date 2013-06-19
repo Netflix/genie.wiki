@@ -55,6 +55,7 @@ netflix.genie.server.sys.home=/apps/genie/bin
 netflix.genie.server.job.dir.prefix=genie-jobs
 
 # Actual location where output directories are created
+# Or simply provide the full path of the above directory
 netflix.genie.server.user.working.dir=/mnt/tomcat/genie-jobs
 
 # The timeout after which an S3 copy will be aborted
