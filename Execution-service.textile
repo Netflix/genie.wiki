@@ -182,7 +182,7 @@ h3. Job Destruction
 
 Job destruction also behaves differently depending on the type of job being launched:
 * *Hive*: the hive script and all running MapReduce jobs are killed cleanly.
-* *Pig*: the Pig script is killed, but running MapReduce jobs are not killed for pig version 0.9 - however, they are indeed killed for version 0.11 (due to [JIRA|https://issues.apache.org/jira/browse/PIG-604]).
+* *Pig*: the Pig script is killed, but running MapReduce jobs will only be killed for version 0.11 or higher (due to "JIRA":https://issues.apache.org/jira/browse/PIG-604).
 * *Hadoop jobs*: it simply kills the job client - running MapReduce jobs are not killed. Running MapReduce jobs will have to be killed by hand.
 
 h3. Job Latency
