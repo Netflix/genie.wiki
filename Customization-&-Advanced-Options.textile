@@ -45,7 +45,8 @@ netflix.genie.server.job.resource.prefix=genie/v0/jobs
 # or the environment variable EC2_PUBLIC_HOSTNAME in the cloud
 netflix.genie.server.host=localhost
 
-# location of genie scripts - change this appropriately
+# Location of genie scripts - currently part of genie-web/conf/system/apps/genie/bin
+# Change this appropriately to point to above location
 netflix.genie.server.sys.home=/apps/genie/bin
 
 # The relative path for the prefix directory inside Tomcat's "webapps/ROOT" 
