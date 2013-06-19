@@ -3,7 +3,7 @@ h2. Service API
 The following table describes the various operations supported by the Execution Service:
 
 | *Function* | *Request* | *Resource* | *Description* | *Return Values* |
-| Get job information | GET | genie/v0/jobs/jobID | Get information about a particular job using its jobID | JobInfo object, if there is a match. |
+| Get job information | GET | genie/v0/jobs/jobID | Get information about a particular job using its jobID | JobInfo object, if there is a match |
 | Filter jobs | GET | genie/v0/jobs?userName=foo&
 jobType=PIG&
 limit=10&
