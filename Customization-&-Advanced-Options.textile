@@ -2,7 +2,7 @@ h2. Genie Properties
 
 The default Genie properties are defined inside genie-web/src/main/resources/genie.properties. The _archaius.deployment.environment_ property defines the deployment environment. Depending on that, other properties files may also be loaded, and take higher precedence. 
 
-For example, if archaius.deployment.environment is set to _dev_, then genie-dev.properties will get higher precedence.
+For example, if archaius.deployment.environment is set to _dev_, then genie-dev.properties will get higher precedence. So please review that as well.
 
 Genie is highly configurable - take a look at the following parameters and their associated documentation:
 ```
