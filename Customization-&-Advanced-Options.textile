@@ -1,8 +1,8 @@
 h2. Genie Properties
 
-The default Genie properties are defined inside genie-web/src/main/resources/genie.properties. The _archaius.deployment.environment_ property defines the deployment environment. Depending on that, other properties files may also be loaded, and take higher precedence. 
+The default Genie properties are defined inside "genie-web/src/main/resources/genie.properties":https://github.com/Netflix/genie/blob/master/genie-web/src/main/resources/genie.properties. The _archaius.deployment.environment_ property defines the deployment environment. Depending on that, other properties files may also be loaded, and take higher precedence. 
 
-For example, if archaius.deployment.environment is set to _dev_, then genie-dev.properties will get higher precedence. So please review that as well.
+For example, if archaius.deployment.environment is set to _dev_, then "genie-dev.properties":https://github.com/Netflix/genie/blob/master/genie-web/src/main/resources/genie-dev.properties will get higher precedence. So please review that as well.
 
 Genie is highly configurable - take a look at the following parameters and their associated documentation:
 ```
@@ -93,7 +93,7 @@ You can use the Execution Service API to get an outputURI for a Genie job, but y
     </servlet>
 ```
 
-You can also use XSLT to make the directory listing prettier. For example, you can use the XSLT template in genie-web/conf/system/apps/tomcat/conf/listings.xsl by adding the following lines above:
+You can also use XSLT to make the directory listing prettier. For example, you can use the XSLT template in "genie-web/conf/system/apps/tomcat/conf/listings.xsl":https://github.com/Netflix/genie/blob/master/genie-web/conf/system/apps/tomcat/conf/listings.xsl by adding the following lines above:
 ```
        <init-param>
             <param-name>globalXsltFile</param-name>
@@ -103,30 +103,13 @@ You can also use XSLT to make the directory listing prettier. For example, you c
 
 h2. Eureka Integration for Genie Server
 
-In the genie.properties, set the following property to false, and set up the eureka-client.properties
+In the genie.properties, set the following property to false, and set up the "eureka-client.properties":https://github.com/Netflix/genie/blob/master/genie-web/src/main/resources/eureka-client.properties
 ```
 # Comment this property if you want to enable eureka integration, and set up eureka-client.properties
 com.netflix.karyon.eureka.disable=true
 ```
 
 For more details on how to set up Eureka, please consult the "Eureka Wiki":https://github.com/Netflix/eureka/wiki.
-
-h2. Eureka Integration for Genie Clients
-
-For Genie clients, you need to add a _genieClient.properties_ to your CLASSPATH, with the following settings:
-```
-# Server's virtual address
-genieClient.ribbon.DeploymentContextBasedVipAddresses=genie.cloud.netflix.net:7001
-
-# Use Eureka/Discovery enabled load balancer
-genieClient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList
-```
-
-Also configure the eureka-client.properties as follows:
-```
-# Service URLs for the Eureka server
-eureka.serviceUrl.default=http://EUREKA_SERVER_HOST:7001/eureka/v2/
-```
 
 h2. Setting up Job Forwarding Between Nodes
 
@@ -150,15 +133,32 @@ h2. Database Configuration
 
 By default, Genie uses "Derby":http://db.apache.org/derby/, which is not recommended for production use. At Netflix, we use MySQL ("RDS":http://aws.amazon.com/rds/) with "C3P0":http://www.mchange.com/projects/c3p0/ for connection pooling.
 
-You can look at genie-server/src/main/resources/META-INF/persistence-mysql.xml.template for an example on how to set up MySQL/C3P0.
+You can look at "persistence-mysql.xml.template":https://github.com/Netflix/genie/blob/master/genie-server/src/main/resources/META-INF/persistence-mysql.xml.template for an example on how to set up MySQL/C3P0.
 
 h2. Running Jobs as another User
 
-Genie runs jobs as the user and group specified using the HADOOP_USER_NAME environment variable. If you are running Genie on an instance that doesn't have the users/groups, this is likely to fail. If you are comfortable, you may have Genie add users if they don't exist already. You can do so by uncommenting the following lines in the joblauncher.sh. Note that the user running Genie must be a sudoer for this to work.
+Genie runs jobs as the user and group specified using the HADOOP_USER_NAME environment variable. If you are running Genie on an instance that doesn't have the users/groups, this is likely to fail. If you are comfortable, you may have Genie add users if they don't exist already. You can do so by uncommenting the following lines in the "joblauncher.sh":https://github.com/Netflix/genie/blob/master/genie-web/conf/system/apps/genie/bin/joblauncher.sh. Note that the user running Genie must be a sudoer for this to work.
 
 ```
 # Uncomment the following if you want Genie to create users if they don't exist already
 # echo "Create user.group $HADOOP_USER_NAME.$HADOOP_GROUP_NAME, if it doesn't exist already"
 # sudo groupadd $HADOOP_GROUP_NAME
 # sudo useradd $HADOOP_USER_NAME -g $HADOOP_GROUP_NAME
+```
+
+h2. Eureka Integration for Genie Clients
+
+For Genie clients, you need to add a _"genieClient.properties":https://github.com/Netflix/genie/blob/master/genie-client/src/main/resources/genieClient.properties_ to your CLASSPATH, with the following settings:
+```
+# Server's virtual address
+genieClient.ribbon.DeploymentContextBasedVipAddresses=genie.cloud.netflix.net:7001
+
+# Use Eureka/Discovery enabled load balancer
+genieClient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList
+```
+
+Also configure the "eureka-client.properties":https://github.com/Netflix/genie/blob/master/genie-client/src/main/resources/eureka-client.properties as follows:
+```
+# Service URLs for the Eureka server
+eureka.serviceUrl.default=http://EUREKA_SERVER_HOST:7001/eureka/v2/
 ```
