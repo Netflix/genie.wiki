@@ -6,7 +6,7 @@ Genie has the following prerequisites:
 
 ### Check out the source
 
-You should first fork the genie project to your own account 
+You should first clone the source as follows: 
 
 ```
 $ git clone git@github.com:Netflix/genie.git
