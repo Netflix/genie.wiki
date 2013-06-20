@@ -1,7 +1,7 @@
 ### Prerequisites
 
 Genie has the following prerequisites:
-* A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment,
+* A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment. Genie has only been tested with Tomcat 6.x in production at Netflix, so your mileage may vary with other versions.
 * Binary distributions of Hadoop, Hive, and Pig clients, including the command-line scripts that launch Hadoop, Hive, and Pig respectively. 
 
 ### Check out the source
@@ -15,7 +15,7 @@ $ cd genie/
 
 ### Review Properties
 
-Please review [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) before proceeding any further.
+Please review [Genie Properties](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) before proceeding any further.
 
 ### Build
 
@@ -81,10 +81,10 @@ The JUnit tests are inside *src/test/java* for the various sub-projects in the O
 $ ./gradlew test
 ```
 
-The PyUnit-based end-to-end tests are inside *genie-web/src/test/python/*. They are organized as follows:
-* *config*: tests for hive/pig/cluster configuration service
-* *jobs*: tests for the API exposed by the job execution service
-* *utils*: common utility classes shared by all tests, and some utilities that help in "red-black" pushes.
+The PyUnit-based end-to-end tests are inside [genie-web/src/test/python/](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python). They are organized as follows:
+* [config](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/config/): tests for hive/pig/cluster configuration service
+* [jobs](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/jobs/): tests for the API exposed by the job execution service
+* [utils](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/utils/): common utility classes shared by all tests, and some utilities that help in "red-black" pushes.
 
 Before you can run the PyUnit tests, you must either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
 
@@ -93,13 +93,12 @@ You can set the *SERVICE_BASE_URL* environment variable to point to your local T
 export SERVICE_BASE_URL=http://localhost:7001
 ```
 
-You can now run each of them independently, e.g. *cd test/python/config; python clusterConfigTest.py*. 
+You can now run each of them independently, e.g. *cd [genie-web/src/test/python/config](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/config/); python clusterConfigTest.py*. 
 
-For the tests in the jobs directory, you will also have to upload your favorite test scripts to S3, set the environment variable GENIE_TEST_PREFIX, and potentially also update the tests themselves. For example, the tests will pick up hive.q, pig.q and hadoop-examples.jar from the GENIE_TEST_PREFIX, if you run this command first:
+For the tests in the jobs directory, you will also have to upload your favorite test scripts to S3, set the environment variable GENIE_TEST_PREFIX, and potentially also update the Python tests themselves. The existing tests are configured to pick up hive.q, pig.q and hadoop-examples.jar from the GENIE_TEST_PREFIX, if you run this command first:
 ```
 export GENIE_TEST_PREFIX=s3://MY_TEST_BUCKET/my_test_prefix
 ```
-If you choose, you may run or test any other arbitrary script on S3 by updating the test scripts.
 
 All tests in the jobs directory also assume that a Hadoop cluster has been spun up and registered with the Configuration Service.
 
