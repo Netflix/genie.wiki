@@ -15,7 +15,7 @@ $ cd genie/
 
 ### Review Properties
 
-Please review the genie.properties (and genie-dev.properties) inside genie-web/src/main/resources/, and ensure that they are correct in your environment. To customize properties, please read: [[Customization & Advanced Options]].
+Please review [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) before proceeding any further.
 
 ### Build
 
@@ -59,7 +59,7 @@ Start up Tomcat as follows:
 $ $CATALINA_HOME/bin/startup.sh
 ```
 
-Note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [[Customization & Advanced Options]] to see how this can be configured.
+Note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) to see how this can be configured.
 
 By default, Genie uses a Derby database to maintain state, via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#database-configuration) on how to set up another database back-end, such as MySQL.
 
@@ -88,7 +88,7 @@ The PyUnit-based end-to-end tests are inside *genie-web/src/test/python/*. They 
 
 You can run each of them independently, e.g. *cd test/python/config; python clusterConfigTest.py*. 
 
-You will need to either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [[Customization & Advanced Options]] on how to customize it).
+You will need to either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
 
 You can set the *SERVICE_BASE_URL* environment variable to point to your local Tomcat installation as follows:
 ```
