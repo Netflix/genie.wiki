@@ -61,7 +61,7 @@ $ $CATALINA_HOME/bin/startup.sh
 
 Note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) to see how this can be configured.
 
-By default, Genie uses a Derby database to maintain state, via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#database-configuration) on how to set up another database back-end, such as MySQL.
+By default, Genie uses a Derby database to maintain state via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#database-configuration) on how to set up another database back-end, such as MySQL.
 
 ### Run Genie
 
@@ -76,7 +76,7 @@ But to be able to actually run any jobs, you will have to launch and register a 
 
 Many core classes have JUnit-based unit-tests, and the REST-ful endpoints have PyUnit-based integration tests.
 
-The JUnit tests are inside *src/test/java* for the various sub-projects in the OSS repo. You can run them individually via Eclipse, but you should also run all of them together before deployment via Ant as follows:
+The JUnit tests are inside *src/test/java* for the various sub-projects in the OSS repo. You can run them individually via Eclipse, but you should also run all of them together before deployment via Gradle as follows:
 ```
 $ ./gradlew test
 ```
@@ -84,21 +84,22 @@ $ ./gradlew test
 The PyUnit-based end-to-end tests are inside *genie-web/src/test/python/*. They are organized as follows:
 * *config*: tests for hive/pig/cluster configuration service
 * *jobs*: tests for the API exposed by the job execution service
-* *utils*: common utility classes shared by all tests, and some utilities that help in red-black pushes.
+* *utils*: common utility classes shared by all tests, and some utilities that help in "red-black" pushes.
 
-You can run each of them independently, e.g. *cd test/python/config; python clusterConfigTest.py*. 
-
-You will need to either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
+Before you can run the PyUnit tests, you must either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
 
 You can set the *SERVICE_BASE_URL* environment variable to point to your local Tomcat installation as follows:
 ```
 export SERVICE_BASE_URL=http://localhost:7001
 ```
 
-For the tests in the jobs directory, you will also have to upload test scripts to S3, and set the environment variable GENIE_TEST_PREFIX. For example:
+You can now run each of them independently, e.g. *cd test/python/config; python clusterConfigTest.py*. 
+
+For the tests in the jobs directory, you will also have to upload your favorite test scripts to S3, set the environment variable GENIE_TEST_PREFIX, and potentially also update the tests themselves. For example, the tests will pick up hive.q, pig.q and hadoop-examples.jar from the GENIE_TEST_PREFIX, if you run this command first:
 ```
 export GENIE_TEST_PREFIX=s3://MY_TEST_BUCKET/my_test_prefix
 ```
+If you choose, you may run or test any other arbitrary script on S3 by updating the test scripts.
 
 All tests in the jobs directory also assume that a Hadoop cluster has been spun up and registered with the Configuration Service.
 
