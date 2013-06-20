@@ -61,7 +61,7 @@ $ $CATALINA_HOME/bin/startup.sh
 
 Note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [[Customization & Advanced Options]] to see how this can be configured.
 
-By default, Genie uses a Derby database to maintain state, via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [[Customization & Advanced Options]] on how to set up another database back-end, such as MySQL.
+By default, Genie uses a Derby database to maintain state, via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#database-configuration) on how to set up another database back-end, such as MySQL.
 
 ### Run Genie
 
