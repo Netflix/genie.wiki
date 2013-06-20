@@ -117,9 +117,9 @@ h2. Clients
 
 You can use the genie-client jar (see "Getting Started":https://github.com/Netflix/genie/wiki/Getting-Started#using-java-clients on how to set up dependencies in Maven, Ivy or others). 
 
-The _com.netflix.genie.client.ExecutionServiceClient_ provides APIs to submit, query and kill jobs. 
+The "com.netflix.genie.client.ExecutionServiceClient":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/ExecutionServiceClient.java provides APIs to submit, query and kill jobs. 
 
-The _com.netflix.genie.client.sample.ExecutionServiceSampleClient_ provides an example of a sample client using the above API.
+The "com.netflix.genie.client.sample.ExecutionServiceSampleClient":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java provides an example of a sample client using the above API.
 
 For Eureka integration, refer to "Advanced Options":https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-clients.
 
