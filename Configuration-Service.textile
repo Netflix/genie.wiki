@@ -96,8 +96,8 @@ h2. Clients
 
 You can use the genie-client jar (see "Getting Started":https://github.com/Netflix/genie/wiki/Getting-Started#using-java-clients on how to set up dependencies in Maven, Ivy or others).
 
-The _com.netflix.genie.client.ClusterConfigServiceClient_, _com.netflix.genie.client.HiveConfigServiceClient_, and _com.netflix.genie.client.PigConfigServiceClient_ provide APIs to perform CRUD (create, read, update, delete) operations for Cluster, Hive, and Pig configs respectively. 
+The "com.netflix.genie.client.ClusterConfigServiceClient":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/ClusterConfigServiceClient.java, "com.netflix.genie.client.HiveConfigServiceClient":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/HiveConfigServiceClient.java, and "com.netflix.genie.client.PigConfigServiceClient":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/PigConfigServiceClient.java provide APIs to perform CRUD (create, read, update, delete) operations for Cluster, Hive, and Pig configs respectively. 
 
-For examples of how to use these clients, please refer to the respective samples in the _com.netflix.genie.client.sample_ package.
+For examples of how to use these clients, please refer to the respective samples in the "com.netflix.genie.client.sample":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/sample/ package.
 
 For Eureka integration, refer to "Advanced Options":https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-clients.
