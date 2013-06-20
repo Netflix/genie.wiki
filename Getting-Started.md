@@ -43,10 +43,16 @@ $ ./local_deploy.sh
 
 ### Run Tomcat
 
-Set CATALINA_OPTS for to tell [Archaius](https://github.com/Netflix/archaius) and [Eureka](https://github.com/Netflix/eureka), what properties to use:
+Set CATALINA_OPTS for to tell [Archaius](https://github.com/Netflix/archaius) what properties to use:
 ```
-$ export CATALINA_OPTS="-Darchaius.deployment.applicationId=genie -Darchaius.deployment.environment=dev -Deureka.environment=dev -Deureka.datacenter=ndc -Dnetflix.environment=dev -Dnetflix.datacenter=ndc"
+$ export CATALINA_OPTS="-Darchaius.deployment.applicationId=genie -Darchaius.deployment.environment=dev"
 ```
+
+If you are also using [Eureka](https://github.com/Netflix/eureka), you should also set Eureka properties as follows:
+```
+export CATALINA_OPTS=$CATALINA_OPTS" -Deureka.environment=dev -Deureka.datacenter=ndc"
+```
+If you are running in the cloud (AWS), you may set -Deureka.datacenter=cloud.
 
 Start up Tomcat as follows:
 ```
