@@ -6,4 +6,10 @@ Genie is not a workflow scheduler, such as [Oozie](http://oozie.apache.org/). Ge
 
 Genie is not a resource manager per se - it doesn’t provision or launch clusters, and neither does it scale clusters up and down based on their utilization. Instead, Genie is just a repository of clusters, and an API for job management. Genie simply matches Hadoop jobs to the appropriate clusters based on their properties. If there are multiple clusters that are candidates to run a job, Genie chooses a cluster at random - however, a custom load balancer may be written to choose a cluster more intelligently.
 
+### Does Genie work in the Data Center?
+
+Although Genie's data model is somewhat biased towards running in the cloud, you should be able to use it in the data center as well. Genie uses Hadoop utilities to work with S3 - so any dependency on S3 can be replaced with a file system that Hadoop supports. For instance, you can use _file://_ or _hdfs://_ for your job dependencies or cluster configurations.
+
+However, there is one caveat - since data is presumably on HDFS in the data center, it is no longer decoupled from the computational resources. So you should always pin to a particular cluster using the execution service API.
+
 ### More to follow...
