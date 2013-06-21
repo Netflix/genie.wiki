@@ -8,3 +8,6 @@
 * [[How to Contribute]]
 * [[FAQ]]
 * *API (Javadocs)*
+** "genie-common":http://netflix.github.com/genie/genie-common-javadoc/index.html
+** "genie-client":http://netflix.github.com/genie/genie-client-javadoc/index.html
+** "genie-server":http://netflix.github.com/genie/genie-server-javadoc/index.html
