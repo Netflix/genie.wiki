@@ -112,7 +112,9 @@ You can now run each of them independently, e.g.
 $ cd genie-web/src/test/python/config; python clusterConfigTest.py 
 ```
 
-For the tests in the jobs directory, you will also have to upload your favorite test scripts to S3, set the environment variable GENIE_TEST_PREFIX, and potentially also update the Python tests themselves. The existing tests are configured to pick up hive.q, pig.q and hadoop-examples.jar from the GENIE_TEST_PREFIX, if you run this command first:
+For the tests in the jobs directory, you will also have to upload your favorite test scripts to S3, set the environment variable GENIE_TEST_PREFIX, and potentially also update the Python tests themselves. You may also put them on the local file system, and use a "file://" path for your GENIE_TEST_PREFIX.
+
+The existing tests are configured to pick up hive.q, pig.q and hadoop-examples.jar from the GENIE_TEST_PREFIX, if you run this command first:
 ```
 export GENIE_TEST_PREFIX=s3://MY_TEST_BUCKET/my_test_prefix
 ```
