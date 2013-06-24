@@ -70,6 +70,22 @@ Out of the box, you can browse to two URL's:
 * Genie web console: http://localhost:7001
 * Genie/Karyon admin console: http://localhost:8077
 
+### Run Hadoop
+
+To be able to actually run any jobs, you will have to launch and register a cluster with the [[Configuration Service]]. Please be sure to read [[How Genie Works]].
+
+However, before trying to get Genie working with a real Hadoop cluster, it is highly recommended that you use Hadoop in local mode.
+
+You can tweak the [populateSampleConfigs.py](https://github.com/Netflix/genie/blob/master/genie-web/src/test/python/utils/populateSampleConfigs.py) script by replacing the values of xml config files to point to your local ones, since "file://" paths are [allowed](https://github.com/Netflix/genie/wiki/FAQ#does-genie-work-in-the-data-center).
+
+You can run the script as follows:
+```
+$ export SERVICE_BASE_URL=http://localhost:7001
+$ python populateSampleConfigs.py
+```
+
+Now you have a cluster registered, which you can use to run jobs or the end-to-end tests.
+
 ### Run Unit & End-to-end Tests
 
 Many core classes have JUnit-based unit-tests, and the REST-ful endpoints have PyUnit-based integration tests.
@@ -98,21 +114,7 @@ For the tests in the jobs directory, you will also have to upload your favorite 
 export GENIE_TEST_PREFIX=s3://MY_TEST_BUCKET/my_test_prefix
 ```
 
-All tests in the jobs directory also assume that a Hadoop cluster has been spun up and registered with the Configuration Service (see below).
-
-### Getting started with Hadoop
-
-But to be able to actually run any jobs, you will have to launch and register a cluster with the [[Configuration Service]]. Please be sure to also read [[How Genie Works]].
-
-However, before trying to get Genie working with a real Hadoop cluster, it is highly recommended that you use Hadoop in local mode.
-
-You can tweak the [populateSampleConfigs.py](https://github.com/Netflix/genie/blob/master/genie-web/src/test/python/utils/populateSampleConfigs.py) script by replacing the values of xml config files to point to your local ones, since "file://" paths are [allowed](https://github.com/Netflix/genie/wiki/FAQ#does-genie-work-in-the-data-center).
-
-You can run the script as follows:
-```
-$ export SERVICE_BASE_URL=http://localhost:7001
-$ python populateSampleConfigs.py
-```
+All tests in the jobs directory also assume that a Hadoop cluster has been spun up and registered with the Configuration Service (see above).
 
 ### Using Java Clients
 
