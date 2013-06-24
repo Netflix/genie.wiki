@@ -76,7 +76,7 @@ To be able to actually run any jobs, you will have to launch and register a clus
 
 However, before trying to get Genie working with a real Hadoop cluster, it is highly recommended that you use Hadoop in local mode.
 
-You can tweak the [populateSampleConfigs.py](https://github.com/Netflix/genie/blob/master/genie-web/src/test/python/utils/populateSampleConfigs.py) script by replacing the values of xml config files to point to your local ones, since "file://" paths are [allowed](https://github.com/Netflix/genie/wiki/FAQ#does-genie-work-in-the-data-center).
+You can tweak the [populateSampleConfigs.py](https://github.com/Netflix/genie/blob/master/genie-web/src/test/python/utils/populateSampleConfigs.py) script by replacing the values of xml config files to point to your local ones, since "file://" paths are [allowed](https://github.com/Netflix/genie/wiki/FAQ#does-genie-work-in-the-data-center) (as long as the Genie server has access to those files).
 
 You can run the script as follows:
 ```
@@ -100,14 +100,17 @@ The PyUnit-based end-to-end tests are inside [genie-web/src/test/python/](https:
 * [jobs](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/jobs/): tests for the API exposed by the job execution service
 * [utils](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/utils/): common utility classes shared by all tests, and some utilities that help in "red-black" pushes.
 
-Before you can run the PyUnit tests, you must either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
+You must either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
 
 You can set the *SERVICE_BASE_URL* environment variable to point to your local Tomcat installation as follows:
 ```
 export SERVICE_BASE_URL=http://localhost:7001
 ```
 
-You can now run each of them independently, e.g. *cd [genie-web/src/test/python/config](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/config/); python clusterConfigTest.py*. 
+You can now run each of them independently, e.g.
+```
+$ cd genie-web/src/test/python/config; python clusterConfigTest.py 
+```
 
 For the tests in the jobs directory, you will also have to upload your favorite test scripts to S3, set the environment variable GENIE_TEST_PREFIX, and potentially also update the Python tests themselves. The existing tests are configured to pick up hive.q, pig.q and hadoop-examples.jar from the GENIE_TEST_PREFIX, if you run this command first:
 ```
