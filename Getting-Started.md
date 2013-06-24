@@ -2,7 +2,7 @@
 
 Genie has the following prerequisites:
 * A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment. Genie has only been tested with Tomcat 6.x in production at Netflix, so your mileage may vary with other versions.
-* Binary distributions of Hadoop, Hive, and Pig clients, including the command-line scripts that launch Hadoop, Hive, and Pig respectively. If you are using [EMR](http://aws.amazon.com/elasticmapreduce/) to launch your clusters in the cloud, you may use the [EMR Hadoop clients](http://elasticmapreduce.s3.amazonaws.com/libs/clients/2.3.6.tar.gz) directly. 
+* Binary distributions of Hadoop, Hive, and Pig clients, including the command-line scripts that launch Hadoop, Hive, and Pig respectively. If you are using [EMR](http://aws.amazon.com/elasticmapreduce/) to launch your clusters in the cloud, you may use the [EMR Hadoop clients](http://elasticmapreduce.s3.amazonaws.com/libs/clients/2.3.6.tar.gz) directly. Since Genie can talk to multiple Hadoop clusters, you should remove the *-site.xml's from the default locations, just so that there are no conflicts.
 
 ### Check out the source
 
