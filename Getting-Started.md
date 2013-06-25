@@ -126,7 +126,7 @@ Or if you are just using your local file system:
 export GENIE_TEST_PREFIX=file:///PATH/TO/MY_TEST_PREFIX
 ```
 
-All tests in the jobs directory also assume that a Hadoop cluster has been spun up and registered with the Configuration Service (see above).
+All tests in the jobs directory assume that cluster configurations have been registered with the Configuration Service (see above).
 
 ### Using Java Clients
 
