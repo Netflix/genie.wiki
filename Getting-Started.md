@@ -1,8 +1,11 @@
 ### Prerequisites
 
 Genie has the following prerequisites:
-* A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment. Genie has only been tested with Tomcat 6.x in production at Netflix, so your mileage may vary with other versions.
-* Binary distributions of Hadoop, Hive, and Pig clients, including the command-line scripts that launch Hadoop, Hive, and Pig respectively. If you are using [EMR](http://aws.amazon.com/elasticmapreduce/) to launch your clusters in the cloud, you may use the [EMR Hadoop clients](http://elasticmapreduce.s3.amazonaws.com/libs/clients/2.3.6.tar.gz) directly. Since Genie can talk to multiple Hadoop clusters, you should remove the *-site.xml's from the default locations, just so that there are no conflicts.
+* A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment. 
+ * Genie has only been tested with Tomcat 6.x in production at Netflix, so your mileage may vary with other versions.
+* Binary distributions of Hadoop, Hive, and Pig clients, including the command-line scripts that launch Hadoop, Hive, and Pig respectively. 
+ * If you are using [EMR](http://aws.amazon.com/elasticmapreduce/) to launch your clusters in the cloud, you may use the [EMR Hadoop clients](http://elasticmapreduce.s3.amazonaws.com/libs/clients/2.3.6.tar.gz) directly.
+ * Since Genie can talk to multiple Hadoop clusters, you should remove the *-site.xml's from the default locations, just so that there are no conflicts.
 
 ### Check out the source
 
@@ -16,6 +19,8 @@ $ cd genie/
 ### Review Properties
 
 Please review [Genie Properties](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) before proceeding any further.
+
+To get started, you will need to look closely at the [Required](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#required) section.
 
 ### Build
 
@@ -100,23 +105,25 @@ The PyUnit-based end-to-end tests are inside [genie-web/src/test/python/](https:
 * [jobs](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/jobs/): tests for the API exposed by the job execution service
 * [utils](https://github.com/Netflix/genie/tree/master/genie-web/src/test/python/utils/): common utility classes shared by all tests, and some utilities that help in "red-black" pushes.
 
-You must either explicitly set a *SERVICE_BASE_URL* (e.g. http://localhost:7001) or a *EUREKA_URL* (if you are using Eureka, see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
-
-You can set the *SERVICE_BASE_URL* environment variable to point to your local Tomcat installation as follows:
+You should set the *SERVICE_BASE_URL* environment variable to point to your local Tomcat installation as follows:
 ```
 export SERVICE_BASE_URL=http://localhost:7001
 ```
+
+You may also set the *EUREKA_URL*, if you are using Eureka (see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
 
 You can now run each of them independently, e.g.
 ```
 $ cd genie-web/src/test/python/config; python clusterConfigTest.py 
 ```
 
-For the tests in the jobs directory, you will also have to upload your favorite test scripts to S3, set the environment variable GENIE_TEST_PREFIX, and potentially also update the Python tests themselves. You may also put them on the local file system, and use a "file://" path for your GENIE_TEST_PREFIX.
-
-The existing tests are configured to pick up hive.q, pig.q and hadoop-examples.jar from the GENIE_TEST_PREFIX, if you run this command first:
+The tests in the _jobs_ directory are configured to pick up hive.q, pig.q and hadoop-examples.jar (not provided) from the GENIE_TEST_PREFIX. You can set the GENIE_TEST_PREFIX as follows:
 ```
-export GENIE_TEST_PREFIX=s3://MY_TEST_BUCKET/my_test_prefix
+export GENIE_TEST_PREFIX=s3://MY_TEST_BUCKET/MY_TEST_PREFIX
+```
+Or if you are just using your local file system:
+```
+export GENIE_TEST_PREFIX=file:///PATH/TO/MY_TEST_PREFIX
 ```
 
 All tests in the jobs directory also assume that a Hadoop cluster has been spun up and registered with the Configuration Service (see above).
