@@ -78,6 +78,12 @@ netflix.genie.server.janitor.sleep.ms=300000
 netflix.genie.server.janitor.zombie.delta.ms=1800000
 ```
 
+* If you are worried about standard output from Hadoop jobs filling up disk on the Genie node, you may set up a limit as follows:
+```
+# the job will be killed if the size of its stdout is greater than the limit (in bytes)
+netflix.genie.job.max.stdout.size=8589934592
+```
+
 h2. Browsing Output Directories in Tomcat
 
 You can use the Execution Service API to get an outputURI for a Genie job, but you will have to enable directory browsing on Tomcat to be able to actually browse the directory. You can do so by updating the _conf/web.xml_ inside Tomcat as follows:
