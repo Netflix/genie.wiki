@@ -170,3 +170,17 @@ Also configure the "eureka-client.properties":https://github.com/Netflix/genie/b
 # Service URLs for the Eureka server
 eureka.serviceUrl.default=http://EUREKA_SERVER_HOST:7001/eureka/v2/
 ```
+
+h2. Cloud Security
+
+h3. AWS Keys
+
+You need to set up AWS access keys so that the Hadoop, Hive and Pig jobs can do S3 listings, reads and writes - assuming that your data is in S3.
+
+If you choose to put your keys in the *-site.xml's on S3, you may want to look into "S3 Server Side Encryption":http://aws.typepad.com/aws/2011/10/new-amazon-s3-server-side-encryption.html to encrypt data at rest. You should also get and put the config files from S3 to/from your cloud instances securely using https/ssl - EMR's S3 file system already uses https as default (using the _fs.s3n.ssl.enabled_ property, which is set to true by default).
+
+Alternatively, you may simply add the _fs.s3n.awsAccessKeyId_ and _fs.s3n.awsSecretAccessKey_ properties to your core-default.xml for the Hadoop installation on the Genie server.
+
+h3. Security Groups
+
+The Genie server needs to have access to the various Hadoop daemons of your running clusters, such as the job tracker, name node, etc. Please consult the "Amazon EC2 Security Group docs":http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html to enable such access.
