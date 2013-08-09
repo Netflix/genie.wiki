@@ -16,6 +16,8 @@ $ git clone git@github.com:Netflix/genie.git
 $ cd genie/
 ```
 
+If you are having trouble cloning from GitHub, check out [GitHub Help](https://help.github.com/articles/which-remote-url-should-i-use).
+
 ### Review Properties
 
 Please review [Genie Properties](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) before proceeding any further.
