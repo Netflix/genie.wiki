@@ -9,6 +9,8 @@ jobType=PIG&
 limit=10&
 page=0&
 status=RUNNING&
+clusterName=MyCluster&
+clusterId=MyCluster1&
 jobID=bb%&
 jobName=HIVE% | 
 * Gets all jobs for the given criteria, in desc order by update time 
