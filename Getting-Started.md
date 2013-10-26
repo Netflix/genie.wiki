@@ -77,7 +77,7 @@ Out of the box, you can browse to two URL's:
 * Genie web console: http://localhost:7001
 * Genie/Karyon admin console: http://localhost:8077
 
-### Run Hadoop
+### Register Hadoop Cluster
 
 To be able to actually run any jobs, you will have to launch and register a cluster with the [[Configuration Service]]. Please be sure to read [[How Genie Works]].
 
