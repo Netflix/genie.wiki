@@ -54,11 +54,7 @@ Set CATALINA_OPTS for to tell [Archaius](https://github.com/Netflix/archaius) wh
 $ export CATALINA_OPTS="-Darchaius.deployment.applicationId=genie -Darchaius.deployment.environment=dev"
 ```
 
-If you are also using [Eureka](https://github.com/Netflix/eureka) (which you only need if you have multiple Genie instances to register, and load-balance across), you should also set Eureka properties as follows:
-```
-export CATALINA_OPTS=$CATALINA_OPTS" -Deureka.environment=dev -Deureka.datacenter=ndc"
-```
-If you are running in the cloud (AWS), you should set -Deureka.datacenter=cloud.
+If you are running in the cloud (AWS), you should also set -Dnetflix.datacenter=cloud.
 
 Start up Tomcat as follows:
 ```
