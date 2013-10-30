@@ -2,10 +2,9 @@
 
 Genie has the following prerequisites:
 * A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment. 
- * Genie has only been tested with Tomcat 6.x in production at Netflix, so your mileage may vary with other versions.
+    * Genie has only been tested with Tomcat 6.x in production at Netflix, so your mileage may vary with other versions.
 * Binary distributions of Hadoop, Hive, and Pig clients, including the command-line scripts that launch Hadoop, Hive, and Pig respectively. 
- * If you are using [EMR](http://aws.amazon.com/elasticmapreduce/) to launch your clusters in the cloud, you may use the [EMR Hadoop clients](http://elasticmapreduce.s3.amazonaws.com/libs/clients/2.3.6.tar.gz) directly.
- * Since Genie can talk to multiple Hadoop clusters, you should remove the *-site.xml's from the default locations, just so that there are no conflicts.
+    * If you are using [EMR](http://aws.amazon.com/elasticmapreduce/) to launch your clusters in the cloud, you may use the [EMR Hadoop clients](http://elasticmapreduce.s3.amazonaws.com/libs/clients/2.3.6.tar.gz) directly.
 
 ### Check out the source
 
@@ -59,7 +58,7 @@ If you are also using [Eureka](https://github.com/Netflix/eureka) (which you onl
 ```
 export CATALINA_OPTS=$CATALINA_OPTS" -Deureka.environment=dev -Deureka.datacenter=ndc"
 ```
-If you are running in the cloud (AWS), you may set -Deureka.datacenter=cloud.
+If you are running in the cloud (AWS), you should set -Deureka.datacenter=cloud.
 
 Start up Tomcat as follows:
 ```
@@ -72,7 +71,7 @@ Also note that by default, it is assumed that Tomcat is running on port 7001. Pl
 
 By default, Genie uses a Derby database to maintain state via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#database-configuration) on how to set up another database back-end, such as MySQL.
 
-### Genie Consoles
+### Verify Genie Installation
 
 * Genie web console: http://localhost:7001
     * You can view running jobs and registered clusters from the web console.
