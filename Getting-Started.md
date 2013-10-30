@@ -66,16 +66,18 @@ Start up Tomcat as follows:
 $ $CATALINA_HOME/bin/startup.sh
 ```
 
+The CATALINA_OPTS environment variable must be set, and available to the Tomcat startup script prior to startup.
+
 Note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) to see how this can be configured.
 
 By default, Genie uses a Derby database to maintain state via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#database-configuration) on how to set up another database back-end, such as MySQL.
 
-### Run Genie
-
-Out of the box, you can browse to two URL's:
+### Genie Consoles
 
 * Genie web console: http://localhost:7001
+    * You can view running jobs and registered clusters from the web console.
 * Genie/Karyon admin console: http://localhost:8077
+    * You can view the various properties, jars, JMX metrics, etc from the admin console.
 
 ### Register Hadoop Cluster
 
