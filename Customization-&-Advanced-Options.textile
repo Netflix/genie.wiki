@@ -62,7 +62,7 @@ netflix.genie.server.hadoop.s3cp.opts=-Dfs.s3.impl=org.apache.hadoop.fs.s3native
 
 You may also add the properties specified by the _netflix.genie.server.hadoop.s3cp.opts_ to your core-default.xml instead.
 
-* Set the host name for the Genie server. If this is commented, Genie will use InetAddress.getLocalHost() in DC, or the environment variable EC2_PUBLIC_HOSTNAME in the cloud. The reason for this property is because InetAddress.getLocalHost() doesn't work reliably for multi-homed servers.
+* Set the host name for the Genie server. If this is commented, Genie will use InetAddress.getLocalHost() in DC, or the EC2 instance metadata API in the cloud. The reason for this property is because InetAddress.getLocalHost() doesn't work reliably for multi-homed servers.
 ```
 netflix.genie.server.host=localhost
 ```
@@ -134,6 +134,11 @@ In the genie.properties, set the following property to false, and set up the "eu
 ```
 # Comment this property if you want to enable eureka integration, and set up eureka-client.properties
 com.netflix.karyon.eureka.disable=true
+```
+
+Before starting Tomcat, also append the following to CATALINA_OPTS (assuming you are running in the cloud):
+```
+export CATALINA_OPTS=$CATALINA_OPTS" -Deureka.datacenter=cloud"
 ```
 
 For more details on how to set up Eureka, please consult the "Eureka Wiki":https://github.com/Netflix/eureka/wiki.
