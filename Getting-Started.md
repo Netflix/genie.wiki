@@ -66,9 +66,9 @@ Start up Tomcat as follows:
 $ $CATALINA_HOME/bin/startup.sh
 ```
 
-The CATALINA_OPTS environment variable must be set, and available to the Tomcat startup script prior to startup.
+Note that the CATALINA_OPTS environment variable must be set, and available to the Tomcat startup script.
 
-Note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) to see how this can be configured.
+Also note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) to see how this can be configured.
 
 By default, Genie uses a Derby database to maintain state via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#database-configuration) on how to set up another database back-end, such as MySQL.
 
