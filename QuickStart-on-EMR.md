@@ -34,8 +34,8 @@ You may need to set up a [SOCKS Proxy](http://answersforaws.com/episodes/1-foxyp
 
 ### Post-Installation
 
-Register the EMR cluster with Genie by running [/home/genie/deploy/aws/emr_genie_postinstall.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_postinstall.sh).
+Register the EMR cluster with Genie by running [/home/hadoop/genie/deploy/aws/emr_genie_postinstall.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_postinstall.sh).
 
-You will now be able to run Hadoop, Hive and Pig jobs using Genie. You can run  [/home/genie/deploy/aws/emr_genie_test.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_test.sh) on the EMR master to set off a few test jobs.
+You will now be able to run Hadoop, Hive and Pig jobs using Genie. You can run  [/home/hadoop/genie/deploy/aws/emr_genie_test.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_test.sh) on the EMR master to set off a few test jobs.
 
 For running end-to-end tests, and Java and Python clients, follow instructions from the [Installation Guide](https://github.com/Netflix/genie/wiki/Installation-and-Usage#run-unit--end-to-end-tests).
