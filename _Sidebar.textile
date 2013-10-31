@@ -1,6 +1,6 @@
 * [[Home]]
 * [[How Genie Works]]
-* [[Getting Started]]
+* [[Installation and Usage]]
 * [[Customization and Options]]
 * *User Guide*
 ** [[Execution Service]]
