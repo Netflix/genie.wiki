@@ -18,10 +18,12 @@ The EMR Genie launch script will ssh you into the master node once the EMR clust
 
 ### Verify Installation
 
-Genie should be running under Tomcat at: **http://EMR_MASTER_PUBLIC_HOSTNAME:7001**. It should look like the following screenshot:
-<p align="center">
-[[genie-screenshot.png|40px]]
-</p>
+Genie should be running under Tomcat at: **http://EMR_MASTER_PUBLIC_HOSTNAME:7001**. 
+
+It should look like the following:
+
+![Genie Screenshot](genie-screenshot.png)
+
 You may need to set up a [SOCKS Proxy](http://answersforaws.com/episodes/1-foxyproxy/) to access the above URL from your browser. 
 
 ### Post-Installation
@@ -29,3 +31,5 @@ You may need to set up a [SOCKS Proxy](http://answersforaws.com/episodes/1-foxyp
 Register the EMR cluster with Genie by running [/home/genie/deploy/aws/emr_genie_postinstall.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_postinstall.sh).
 
 You will now be able to run Hadoop, Hive and Pig jobs using Genie. A few test jobs can be run from [/home/genie/deploy/aws/emr_genie_test.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_test.sh).
+
+For running end-to-end tests and Java and Python clients, follow instructions from the [Installation Guide](https://github.com/Netflix/genie/wiki/Installation-and-Usage#run-unit--end-to-end-tests).
