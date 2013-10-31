@@ -100,4 +100,4 @@ The "com.netflix.genie.client.ClusterConfigServiceClient":https://github.com/Net
 
 For examples of how to use these clients, please refer to the respective samples in the "com.netflix.genie.client.sample":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/sample/ package.
 
-For Eureka integration, refer to "Advanced Options":https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-clients.
+For Eureka integration, refer to "Advanced Options":https://github.com/Netflix/genie/wiki/Customization-and-Options#eureka-integration-for-genie-clients.

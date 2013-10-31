@@ -124,7 +124,7 @@ The "com.netflix.genie.client.ExecutionServiceClient":https://github.com/Netflix
 
 The "com.netflix.genie.client.sample.ExecutionServiceSampleClient":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java provides an example of a sample client using the above API.
 
-For Eureka integration, refer to "Advanced Options":https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-clients.
+For Eureka integration, refer to "Advanced Options":https://github.com/Netflix/genie/wiki/Customization-and-Options#eureka-integration-for-genie-clients.
 
 h2. Best Practices
 

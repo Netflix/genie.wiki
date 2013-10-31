@@ -19,9 +19,9 @@ If you are having trouble cloning from GitHub, check out [GitHub Help](https://h
 
 ### Review Properties
 
-Please review [Genie Properties](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) before proceeding any further.
+Please review [Genie Properties](https://github.com/Netflix/genie/wiki/Customization-and-Options#genie-properties) before proceeding any further.
 
-To get started, you will need to look closely at the [Required](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#required) section.
+To get started, you will need to look closely at the [Required](https://github.com/Netflix/genie/wiki/Customization-and-Options#required) section.
 
 ### Build
 
@@ -63,9 +63,9 @@ $ $CATALINA_HOME/bin/startup.sh
 
 Note that the CATALINA_OPTS environment variable must be set, and available to the Tomcat startup script.
 
-Also note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#genie-properties) to see how this can be configured.
+Also note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-and-Options#genie-properties) to see how this can be configured.
 
-By default, Genie uses a Derby database to maintain state via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#database-configuration) on how to set up another database back-end, such as MySQL.
+By default, Genie uses a Derby database to maintain state via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-and-Options#database-configuration) on how to set up another database back-end, such as MySQL.
 
 ### Verify Genie Installation
 
@@ -109,7 +109,7 @@ You should set the *SERVICE_BASE_URL* environment variable to point to your loca
 export SERVICE_BASE_URL=http://localhost:7001
 ```
 
-You may also set the *EUREKA_URL*, if you are using Eureka (see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-%26-Advanced-Options#eureka-integration-for-genie-server) on how to customize it).
+You may also set the *EUREKA_URL*, if you are using Eureka (see [Eureka Configuration](https://github.com/Netflix/genie/wiki/Customization-and-Options#eureka-integration-for-genie-server) on how to customize it).
 
 You can now run each of them independently, e.g.
 ```
