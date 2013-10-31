@@ -12,7 +12,7 @@ $ git clone git@github.com:Netflix/genie.git
 $ cd genie/
 ```
 
-3. Copy the Genie bootstrap action from [deploy/aws/emr_genie_bootstrap.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_bootstrap.sh) to S3, and set environment var EMR_GENIE_BOOTSTRAP_LOC to point to that location.
+3. Copy the Genie bootstrap action from [deploy/aws/emr_genie_bootstrap.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_bootstrap.sh) to S3, and set environment variable EMR_GENIE_BOOTSTRAP_LOC to point to the location on S3.
 
 4. Run the [deploy/aws/emr_genie_launch.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_launch.sh) to launch a 2-node EMR cluster with Genie installed on the master.
 
