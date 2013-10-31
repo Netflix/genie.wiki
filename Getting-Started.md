@@ -21,7 +21,7 @@ If you are having trouble cloning from GitHub, check out [GitHub Help](https://h
 
 Please review [Genie Properties](https://github.com/Netflix/genie/wiki/Customization-and-Options#genie-properties) before proceeding any further.
 
-To get started, you will need to look closely at the [Required](https://github.com/Netflix/genie/wiki/Customization-and-Options#required) section.
+**You will need to look closely at the [Required](https://github.com/Netflix/genie/wiki/Customization-and-Options#required) section to get started.**
 
 ### Build
 
