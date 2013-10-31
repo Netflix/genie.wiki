@@ -1,6 +1,6 @@
 You can use the Genie bootstrap action to install Genie on an [Elastic MapReduce](http://aws.amazon.com/elasticmapreduce/) (EMR) master node in a few minutes. 
 
-Note that standard AWS and EC2 [pricing](http://aws.amazon.com/elasticmapreduce/pricing/) applies if you choose to install Genie on EMR.
+Note that standard AWS and EC2 [pricing](http://aws.amazon.com/elasticmapreduce/pricing/) applies, if you choose to install Genie on EMR.
 
 If you would rather install Genie by hand, follow instructions on the [Installation](https://github.com/Netflix/genie/wiki/Installation-and-Usage) page.
 
