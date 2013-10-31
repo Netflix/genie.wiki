@@ -2,6 +2,8 @@ You can use the Genie bootstrap action to install Genie on an [Elastic MapReduce
 
 Note that standard AWS and EC2 [pricing](http://aws.amazon.com/elasticmapreduce/pricing/) applies if you choose to install Genie on EMR.
 
+If you would rather install Genie by hand, follow instructions on the [Installation](https://github.com/Netflix/genie/wiki/Installation-and-Usage) page.
+
 ### Installation
 
 1. Install the Amazon Elastic MapReduce [Ruby Client](http://aws.amazon.com/developertools/2264).
@@ -16,7 +18,7 @@ $ cd genie/
 
 4. Run the [deploy/aws/emr_genie_launch.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_launch.sh) to launch a 2-node EMR cluster with Genie installed on the master.
 
-The EMR Genie launch script will ssh you into the master node once the EMR cluster is up, and the Genie source will be checked out at **/home/hadoop/genie**.
+The EMR Genie launch script will ssh you into the master node once the EMR cluster is up, and the latest Genie source will be checked out, and available at **/home/hadoop/genie**.
 
 ### Verify Installation
 
