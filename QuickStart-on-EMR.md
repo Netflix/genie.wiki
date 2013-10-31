@@ -1,0 +1,31 @@
+We now have a bootstrap action that will install Genie on an [Elastic MapReduce](http://aws.amazon.com/elasticmapreduce/) (EMR) master node in a few minutes. Note that standard AWS and EC2 [pricing](http://aws.amazon.com/elasticmapreduce/pricing/) applies if you choose to install Genie on EMR.
+
+### Installation
+
+1. Install the Amazon Elastic MapReduce [Ruby Client](http://aws.amazon.com/developertools/2264).
+
+2. Check out Genie from GitHub:
+```
+$ git clone git@github.com:Netflix/genie.git
+$ cd genie/
+```
+
+3. Copy the Genie bootstrap action from [deploy/aws/emr_genie_bootstrap.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_bootstrap.sh) to S3, and set environment var EMR_GENIE_BOOTSTRAP_LOC to point to that location.
+
+4. Run the [deploy/aws/emr_genie_launch.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_launch.sh) to launch a 2-node EMR cluster with Genie installed on the master.
+
+The EMR Genie launch script will ssh you into the master node once the EMR cluster is up, and the Genie source will be checked out at **/home/hadoop/genie**.
+
+### Verify Installation
+
+Genie should be running under Tomcat at: **http://EMR_MASTER_PUBLIC_HOSTNAME:7001**. It should look like the following screenshot:
+<p align="center">
+[[genie-screenshot.png|40px]]
+</p>
+You may need to set up a [SOCKS Proxy](http://answersforaws.com/episodes/1-foxyproxy/) to access the above URL from your browser. 
+
+### Post-Installation
+
+Register the EMR cluster with Genie by running [/home/genie/deploy/aws/emr_genie_postinstall.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_postinstall.sh).
+
+You will now be able to run Hadoop, Hive and Pig jobs using Genie. A few test jobs can be run from [/home/genie/deploy/aws/emr_genie_test.sh](https://github.com/Netflix/genie/blob/master/deploy/aws/emr_genie_test.sh).
