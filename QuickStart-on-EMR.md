@@ -3,7 +3,7 @@ You can use the Genie bootstrap action to install Genie on an [Elastic MapReduce
 Note that standard AWS and EC2 [pricing](http://aws.amazon.com/elasticmapreduce/pricing/) applies, if you choose to install Genie on EMR.
 
 If you would rather not use the bootstrap action, you have two options:
-* [Answers4AWS](http://answersforaws.com/) has a flexible [Ansible](http://www.ansibleworks.com/)-based playbook for Genie at https://github.com/Answers4AWS/netflixoss-ansible#genie. This is more customizable than the bootstrap action, and may potentially be extended to work in a different environment.
+* [Answers4AWS](http://answersforaws.com/) has a flexible [Ansible](http://www.ansibleworks.com/)-based playbook for Genie at http://answersforaws.com/code/netflixoss/genie/. This is more customizable than the bootstrap action, and may potentially be extended to work in a different environment.
 * Install Genie by hand by following instructions on the [Installation](https://github.com/Netflix/genie/wiki/Installation-and-Usage) page.
 
 ### Installation
