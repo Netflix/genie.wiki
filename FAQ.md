@@ -12,4 +12,8 @@ Although Genie's data model is somewhat biased towards running in the cloud, you
 
 However, there is one caveat - since data is presumably on HDFS in the data center, it is no longer decoupled from the computational resources. So you should always pin to a particular cluster using the execution service API.
 
+### I get a 404 error when I hit a job's output URI? How do I fix this?
+
+Most likely you don't have Tomcat's directory listing enabled. Follow instructions from the [Installation Guide](https://github.com/Netflix/genie/wiki/Customization-and-Options#browsing-output-directories-in-tomcat).
+
 ### More to follow...
