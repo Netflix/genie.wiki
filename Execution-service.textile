@@ -19,7 +19,7 @@ jobName=HIVE% |
 * Status can be INIT, RUNNING, SUCCEEDED, KILLED, or FAILED
 * Both jobID and jobName are filters, and can take SQL "like" expressions | A list of JobInfo objects that satisfy the filter criteria |
 | Submit a job | POST | genie/v0/jobs | Submit a job to Execution Service - see below for the input parameters | A JobInfo object for the newly created job |
-| Kill a job | DEL | genie/v0/jobs/jobID | Kill a running job using its jobID | Final JobStatus object, if the operation was successful |
+| Kill a job | DELETE | genie/v0/jobs/jobID | Kill a running job using its jobID | Final JobStatus object, if the operation was successful |
 
 Genie supports requests and responses in XML and JSON format. Parameters for job submission depend on job type, and are as follows:
 
