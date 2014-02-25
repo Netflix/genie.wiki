@@ -40,7 +40,7 @@ Genie supports requests and responses in XML and JSON format. Parameters for job
 | fileDependencies | CSV with locations of jar files, scripts, etc in S3 (*optional*) - in this version, the file names can't contain commas. File URLs should be of the form "s3://" or "s3n://" |
 | attachments | Instead of sending references to file dependencies, you may also send them as attachments (from version 0.22) as base64-encoded binaries (*optional*) |
 | disableLogArchival | Set to true, if you want to disable log archiving to S3 (*optional*) - it is false by default, i.e. logs will be archived if log archival is set up by the Genie server |
-
+| userEmail | Email address to which genie sends a notification on job completion. This only works if emails are enabled in the properties. (*optional*) |
 The Execution Service will use the job type, configuration and schedule to automatically map user jobs to specific clusters, based on the configuration specified by the Configuration Service.
 
 Unless otherwise specified, all strings have a 255 character limit.
