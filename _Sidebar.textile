@@ -9,5 +9,5 @@
 * [[How to Contribute]]
 * [[FAQ]]
 * *API (Javadocs)*
-** "genie-client":http://netflix.github.com/genie/genie-client-javadoc/index.html
-** "genie-server":http://netflix.github.com/genie/genie-server-javadoc/index.html
+** "genie-client":http://netflix.github.io/genie/docs/javadoc/client/index.html
+** "genie-server":http://netflix.github.io/genie/docs/javadoc/server/index.html
