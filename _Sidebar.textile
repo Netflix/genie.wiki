@@ -1,6 +1,5 @@
 * [[Home]]
 * [[How Genie Works]]
-* [[QuickStart on EMR]]
 * [[Setup]]
 * [[Customization and Options]]
 * [[User Guide]]

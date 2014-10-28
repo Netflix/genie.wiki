@@ -1,4 +1,4 @@
-***** TODO VERIFY THIS FOR GENIE 2.0 or deprecate? If we do deprecate we need instructions for a local installation?*****
+***** TODO VERIFY THIS FOR GENIE 2.0 . These steps don't work for Genie 2 yet.*****
 
 You can use the Genie bootstrap action to install Genie on an [Elastic MapReduce](http://aws.amazon.com/elasticmapreduce/) (EMR) master node in a few minutes. 
 
