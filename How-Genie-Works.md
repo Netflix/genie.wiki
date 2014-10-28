@@ -1,29 +1,38 @@
-The following diagram explains the core components of Genie, and its two classes of Hadoop users - administrators, and end-users.
+The following diagram explains the core components of Genie, and its two classes of users - Administrators, and End-users.
 
 [[genie-arch.png|width=600px]]
 
 Genie itself is built on top of Netflix OSS. At its core, Genie uses the following components:
 * [Karyon](https://github.com/Netflix/karyon), which provides bootstrapping, runtime insights, diagnostics, and various cloud-ready hooks,
-* [Eureka](https://github.com/Netflix/Eureka), which provides service registration and discovery,
+* [Eureka](https://github.com/Netflix/Eureka), which provides service registration and discovery, Although Genie can run in the data-center as well,
 * [Archaius](https://github.com/Netflix/archaius), for dynamic property management in the cloud,
 * [Ribbon](https://github.com/Netflix/Ribbon), which provides Eureka integration, and client-side load-balancing for REST-ful interprocess communication,
-* [Servo](https://github.com/Netflix/Servo), which enables exporting metrics, registering them with JMX (Java Management Extensions), and publishing them to external monitoring systems such as Amazon's CloudWatch.
+* [Servo](https://github.com/Netflix/Servo), which enables exporting metrics, registering them with JMX (Java Management Extensions), and publishing them to 
+external monitoring systems such as Amazon's CloudWatch.
 
-Genie can be cloned from GitHub, built, and deployed into a container such as Tomcat. But it is not of much use unless someone (viz. an administrator) registers a Hadoop cluster with it. Registration of a cluster with Genie is as follows:
+Genie can be cloned from GitHub, built, and deployed into a container such as Tomcat. But it is not of much use unless someone (viz. an administrator) 
+registers an Execution cluster with it. Registration of a cluster with Genie is as follows:
 
-* Hadoop administrators first spin up a Hadoop cluster, e.g. using the EMR client API.
-* They then upload the Hadoop and Hive configurations for this cluster (*-site.xml’s) to some location on S3. 
-* Next, the administrators use the Genie client to discover a Genie instance via Eureka, and make a REST-ful call to register a cluster configuration using a unique id, and a cluster name, along with a few other properties - e.g. that it supports “sla” jobs, and the “prod” metastore. If they are creating a new metastore configuration, then they may also have to register a new Hive or Pig configuration with Genie.
+* Administrators first spin up an Execution cluster, e.g. A YARN cluster using the EMR client API.
+* Then they decide which clients are needed to run jobs on these clusters. For eg: Hive/Pig clients for YARN clusters, Presto client for Presto cluster. The clients have to be pre-installed
+on the Genie node unless, they can be run simply using a dependency file of some kind (eg: executable jar). The executable locations as well as configs for these commands have to be registered
+with Genie as well.
+* They then upload the configurations for this cluster (*-site.xml’s) and commands to some location on S3. 
+* Next, the administrators use the Genie client to discover a Genie instance via Eureka (for cloud deployments), and make a REST-ful call to register the commands with Genie.
+* After the commands clusters are registered using a unique id, and a cluster name, along with a few other properties.
+* Both the clusters and command have a set of tags. The tags are used by users to select the clusters and the commands to run by job submission.
 
-After a cluster has been registered, Genie is now ready to grant wishes to its end-users - just as long as their wishes are to submit Hadoop jobs, Hive jobs, or Pig jobs!
+After a cluster has been registered, Genie is now ready to grant wishes to its end-users - just as long as their wishes are to submit jobs to run one of the Commands registered with Genie!
 
-End-users use the Genie client to launch and monitor Hadoop jobs. The client internally uses Eureka to discover a live Genie instance, and Ribbon to perform client-side load balancing, and to communicate REST-fully with the service. Users specify job parameters, which consist of:
-* A job type, viz. Hadoop, Hive or Pig
+End-users use the Genie client to launch and monitor jobs. The client internally uses Eureka to discover a live Genie instance, and Ribbon to perform client-side load balancing, 
+and to communicate REST-fully with the service. Users specify job parameters, which consist of:
+* Cluster Tags
+* Command Tags
 * Command-line arguments for the job, 
 * A set of file dependencies on S3 that can include scripts or UDFs (user defined functions).
 
-Users must also tell Genie what kind of Hadoop cluster to pick. For this, they have a few choices - they can use a cluster name or a cluster ID to pin to a specific cluster, or they can use a schedule (e.g. sla) and a metastore configuration (e.g. prod), which Genie will use to pick an appropriate cluster to run a job on.
-
-Genie creates a new working directory for each job, stages all the dependencies (including Hadoop, Hive and Pig configurations for the chosen cluster), and then forks off a Hadoop client process from that working directory. It then returns a job ID, which can used by the clients to query for status, and also to get an output URI, which is browsable during and after job execution (see below). Users can monitor the standard output and error, and also look at Hive and Pig logs, if anything went wrong.
+Genie creates a new working directory for each job, stages all the dependencies (including configurations for the chosen cluster and commands), and then forks off a client process from 
+that working directory. It then returns a job ID, which can be used by the clients to query for status, and also to get an output URI, which is 
+browsable during and after job execution (see below). Users can monitor the standard output and error, and also look at jobs logs, if anything went wrong.
 
 [[genie-output-annotated.png|width=600px]]
