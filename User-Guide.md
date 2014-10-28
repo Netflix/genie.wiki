@@ -6,7 +6,7 @@ This page provides details of all the API's and Client information for Genie
 
 The API's for the Execution Service and the Configuration Services can be found at the following link.
 
-"Service API Docs":http://netflix.github.io/genie/docs/api/
+[Service API Docs](http://netflix.github.io/genie/docs/api/)
 
 ### Clients
 
