@@ -1,3 +1,5 @@
+***** TODO VERIFY THIS FOR GENIE 2.0 or deprecate? If we do deprecate we need instructions for a local installation?*****
+
 You can use the Genie bootstrap action to install Genie on an [Elastic MapReduce](http://aws.amazon.com/elasticmapreduce/) (EMR) master node in a few minutes. 
 
 Note that standard AWS and EC2 [pricing](http://aws.amazon.com/elasticmapreduce/pricing/) applies, if you choose to install Genie on EMR.

@@ -3,7 +3,7 @@
 Genie has the following prerequisites:
 * A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment. 
     * Genie has only been tested with Tomcat 6.x in production at Netflix, so your mileage may vary with other versions.
-* Binary distributions of Hadoop, Hive, and Pig clients, including the command-line scripts that launch Hadoop, Hive, and Pig respectively. 
+* Binary distributions of the clients like hadoop/hive/pig/presto etc., including the command-line scripts that launch these jobs respectively. 
     * If you are using [EMR](http://aws.amazon.com/elasticmapreduce/) to launch your clusters in the cloud, you may use the [EMR Hadoop clients](http://elasticmapreduce.s3.amazonaws.com/libs/clients/2.3.6.tar.gz) directly.
 
 ### Check out the source
@@ -65,7 +65,8 @@ Note that the CATALINA_OPTS environment variable must be set, and available to t
 
 Also note that by default, it is assumed that Tomcat is running on port 7001. Please refer to [Genie Property Customization](https://github.com/Netflix/genie/wiki/Customization-and-Options#genie-properties) to see how this can be configured.
 
-By default, Genie uses a Derby database to maintain state via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-and-Options#database-configuration) on how to set up another database back-end, such as MySQL.
+By default, Genie uses a Derby database to maintain state via OpenJPA. You can configure it to talk to any database that OpenJPA supports - please see [Database Options](https://github.com/Netflix/genie/wiki/Customization-and-Options#database-configuration)
+on how to set up another database back-end, such as MySQL.
 
 ### Verify Genie Installation
 
@@ -74,11 +75,11 @@ By default, Genie uses a Derby database to maintain state via OpenJPA. You can c
 * Genie/Karyon admin console: http://localhost:8077
     * You can view the various properties, jars, JMX metrics, etc from the admin console.
 
-### Register Hadoop Cluster
+
+******** TO DO How to make this work?************
+### Register Clusters
 
 To be able to actually run any jobs, you will have to launch and register a cluster with the [[Configuration Service]]. Please be sure to read [[How Genie Works]].
-
-However, before trying to get Genie working with a real Hadoop cluster, it is highly recommended that you use Hadoop in local mode.
 
 You can tweak the [populateSampleConfigs.py](https://github.com/Netflix/genie/blob/master/genie-web/src/test/python/utils/populateSampleConfigs.py) script by replacing the values of xml config files to point to your local ones, since "file://" paths are [allowed](https://github.com/Netflix/genie/wiki/FAQ#does-genie-work-in-the-data-center) (as long as the Genie server has access to those files).
 
@@ -137,13 +138,13 @@ Example for Maven:
 <dependency>
     <groupId>com.netflix.genie</groupId>
     <artifactId>genie-client</artifactId>
-    <version>0.20</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 and for Ivy:
 
 ```xml
-<dependency org="com.netflix.genie" name="genie-client" rev="0.20" />
+<dependency org="com.netflix.genie" name="genie-client" rev="2.0.0" />
 ```
 
 For more details on how to use the clients, refer to the clients section of [Execution Service](https://github.com/Netflix/genie/wiki/Execution-service#clients) and [Configuration Service](https://github.com/Netflix/genie/wiki/Configuration-Service#clients).
