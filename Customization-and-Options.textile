@@ -185,6 +185,16 @@ netflix.genie.server.idle.host.threshold.delta=5
 netflix.genie.server.max.idle.host.threshold=27
 ```
 
+h2. Job Manager Configuration
+
+The following configs provide the class to be used that implements the Genie Job Manager Interface, and contains the logic to run jobs on a particular Cluster type. For eg,
+the YarnJobManagerImpl and PrestoJobManagerImpl (already implemented) are used to run jobs on clusters of types Yarn and Presto respectively.
+
+# Cluster Type to JobManager mapping
+# Format: netflix.genie.server.<clusterType>.JobManagerImpl=<JobManagerImpl class>
+netflix.genie.server.yarn.JobManagerImpl=com.netflix.genie.server.jobmanager.impl.YarnJobManagerImpl
+netflix.genie.server.presto.JobManagerImpl=com.netflix.genie.server.jobmanager.impl.PrestoJobManagerImpl
+
 h2. Cloud Security
 
 h3. AWS Keys

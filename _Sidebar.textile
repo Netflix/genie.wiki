@@ -1,11 +1,9 @@
 * [[Home]]
 * [[How Genie Works]]
 * [[QuickStart on EMR]]
-* [[Installation and Usage]]
+* [[Setup]]
 * [[Customization and Options]]
-* *User Guide*
-** [[Execution Service]]
-** [[Configuration Service]]
+* [[User Guide]]
 * [[How to Contribute]]
 * [[FAQ]]
 * *API (Javadocs)*
