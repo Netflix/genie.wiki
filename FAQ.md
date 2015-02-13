@@ -1,5 +1,3 @@
-# FAQ's
-
 Below are some questions we've frequently been asked about Genie. If you have a question you don't see here or
 elsewhere on the wiki feel free to submit a question to the
 [Google Group](https://groups.google.com/forum/#!forum/genie-hadoop).

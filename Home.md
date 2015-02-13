@@ -2,17 +2,21 @@
 [[genie-logo_thumb.png|40px]]
 </p>
 
-Genie provides Job and Resource management ecosystem in the Cloud. From the perspective of the end-user, Genie abstracts away the physical details of various (potentially transient) 
-resources in the Cloud (like YARN, Spark, Mesos clusters etc.), and provides a REST-ful ***Execution Service*** to submit and monitor jobs to these clusters, without having to 
-install any clients themselves. And from the perspective of an administrator, Genie provides a set of ***Configuration Services***, which serve as a registry for these various 
-clusters, and the configurations of the various commands that can be run on these clusters.
+Genie provides scalable, federated job and resource management for users of computational resources.
 
-In a nut-shell, administrators will use the Configuration Service and register Clusters and the commands/applications that you can run on them with Genie. 
-The Genie nodes have all the clients installed on them. Users just look up what commands are available to run on what kind of clusters and submit requests to run these commands 
-on the clusters to process their data. Once jobs are submitted users keep polling genie for job status till job completion.
+From the perspective of the end-user, Genie abstracts away the physical details of various (potentially transient)
+computational resources (like YARN, Spark, Mesos clusters etc.). It then provides APIs to submit and monitor jobs to
+these clusters without users having to install any clients themselves or know where the job is executing.
 
-A very big advantage of this Model is the scalability that it provides on the client side, which solves a very common problem where a single machine is configured as an entry point 
-to submit jobs to large clusters and the machine gets overloaded. Genie allows the use of a group of machines which can increase and decrease in number, to handle the increasing the load, 
-providing a very scalable solution.
+Administrators will use the configuration APIs to register clusters and the commands/applications
+that you can run on them with Genie. The Genie nodes can have all the clients installed on them or Genie will download
+and install them at runtime if properly configured. Users can then look up what clusters and commands are available and
+submit jobs to be processed. Once jobs are submitted users can query Genie for job status and output.
 
-Please browse around this Wiki to get yourself acquainted with Genie.
+A big advantage of this model is the scalability that it provides for client resources. This solves a very common
+problem where a single machine is configured as an entry point to submit jobs to large clusters and the machine gets
+overloaded. Genie allows the use of a group of machines which can increase and decrease in number to handle the
+increasing load, providing a very scalable solution.
+
+Please browse around this Wiki to get yourself acquainted with Genie or if you want to quickly try it out check out our
+Docker image to run an example without a full installation.

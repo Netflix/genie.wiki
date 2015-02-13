@@ -1,5 +1,3 @@
-# Setup
-
 These instructions walk through setting up Genie from scratch. If you just want to quickly evaluate Genie
 it's recommended you check out the Genie Docker image. Also seeing the Dockerfile for the release will help
 understand the instructions contained in here further.
@@ -229,6 +227,8 @@ be for your configuration.
     com.netflix.genie.server.job.manager.yarn.command.mkdir
     com.netflix.genie.server.job.manager.presto.command.cp
     com.netflix.genie.server.job.manager.presto.command.mkdir
+
+For further information on customizing your Genie install see [[Customization and Options]].
 
 ## Run Tomcat
 

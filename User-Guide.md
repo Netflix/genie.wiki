@@ -1,5 +1,3 @@
-# Genie User Guide
-
 This page provides details of all the API's and Client information for Genie
 
 ## Clients
@@ -32,7 +30,7 @@ Example for Maven:
         <version>2.1.0</version>
     </dependency>
 
-and for Gradle:
+Example for Gradle:
 
     compile 'com.netflix.genie:genie-client:2.1.0'
 
