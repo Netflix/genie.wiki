@@ -1,94 +1,80 @@
-## Genie User Guide
+# Genie User Guide
 
 This page provides details of all the API's and Client information for Genie
 
-### Service API Docs
+## Clients
 
-The API's for the Execution Service and the Configuration Services can be found at the following link.
+### REST
 
-[Service API Docs](http://netflix.github.io/genie/docs/api/)
+#### Installation
 
-### Clients
+The REST API's are available on any node running Genie at ```http://<genie_host>:<genie_port>/genie/v2/<endpoint>```.
 
-#### JAVA
+#### Documentation
 
-You can find binaries and dependency information for Maven, Ivy, Gradle, and others at [http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Ccom.netflix.genie).
+Documentation for all the available REST API's can be found [here](http://netflix.github.io/genie/docs/api/). If you've
+installed Genie on your localhost you can also find this documentation at ```http://localhost:<port>/genie/docs/api```
+and you can use the API's directly from there. This can be modified in production deployments to work with proper host
+names.
+
+### JAVA
+
+#### Installation
+
+You can find binaries and dependency information for Maven, Ivy, Gradle, and others at
+[http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Ccom.netflix.genie).
 
 Example for Maven:
 
     <dependency>
         <groupId>com.netflix.genie</groupId>
         <artifactId>genie-client</artifactId>
-        <version>2.0.0</version>
+        <version>2.1.0</version>
     </dependency>
 
 and for Gradle:
 
-    'compile 'com.netflix.genie:genie-client:2.0.0'
+    compile 'com.netflix.genie:genie-client:2.1.0'
+
+#### Documentation
+
+Client JavaDocs are available [here](http://netflix.github.io/genie/docs/javadoc/client/index.html).
+
+#### Examples
     
-The following links points to the sample java code on how to use the Clients for the API describe above:
+The following links points to the sample java code on how to use the Clients:
 
-"Execution Service Client Sample":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java
-"Application Service Client Sample":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java
-"Command Service Client Sample":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java
-"Cluster Service Client Sample":https://github.com/Netflix/genie/blob/master/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java
+[Execution Service Client Sample]
+(https://github.com/Netflix/genie/blob/2.1.0/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java)
 
-#### Python
+[Application Service Client Sample]
+(https://github.com/Netflix/genie/blob/2.1.0/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java)
 
-The python client for Genie can be found at the following pypi location:
+[Command Service Client Sample]
+(https://github.com/Netflix/genie/blob/2.1.0/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java)
 
-"nflx-genie-client":https://pypi.python.org/pypi/nflx-genie-client
+[Cluster Service Client Sample]
+(https://github.com/Netflix/genie/blob/2.1.0/genie-client/src/main/java/com/netflix/genie/client/sample/ExecutionServiceSampleClient.java)
 
-#### Best Practices
+### Python
 
-##### Use of Standard Output
+#### Installation
 
-Even though you can run "select *"-type queries which generate results in the standard output, it is not encouraged if those queries are likely to generate lots of data (greater than a few MB).
-This is because the standard output gets written to an ephemeral partition on an instance on the cloud, and there are no guarantees about its availability.
-Even worse, you can easily fill up disk on Genie nodes by running a "select *" query that results in 100s of GB of data.
+The python client for Genie can be found on pypi [here](https://pypi.python.org/pypi/nflx-genie-client). Or it can be
+installed directly using pip.
 
-Instead, if your queries generate lots of data, you should use "insert overwrite" into an S3 location.
+For the latest version:
 
-##### Idempotency for Jobs
+```
+pip install nflx-genie-client
+```
 
-The Execution Service can trigger jobs which may write to tables or S3 paths - re-running the same jobs may lead to inconsistencies. One scenario that can lead to inconsistencies is if a client makes a REST call 
-and dies before receiving a response. To avoid this scenario, clients can generate a unique ID and pass it to the Execution Service along with their request. If a job is already running with this ID, 
-the Execution Service will not rerun it and simply return an HTTP 409 error (for conflict).
+or if you want a specific version:
 
-##### User and Group Names for Job Submission
+```
+pip install nflx-genie-client==<version>
+```
 
-The *user* parameter is required for job submissions - jobs will be run as the specified user. The *groupName* is optional.
+##### Documentation
 
-##### Command-line Arguments
-
-If you have quotes in your command-line arguments, you have to escape it. An example of a valid JSON payload string with quotes in the command-line arguments is as follows:
-
-    {
-        "name": "MY_HIVE_JOB",
-        "user" : "skrishnan",
-        "group" : "netflix",
-        "commandArgs": "-e \\"use default; show tables\\"",
-        ...
-    }
-
-##### Return Values
-
-Within a response, the object returned in JSON will either be a singleton or an array, depending on the number of objects returned. 
-
-
-##### Job Destruction
-
-Job destruction also behaves differently depending on the type of job being launched. A KILL API call on the Job sends a SIGINT signal to the client of the job. The behavior will depend on how the client handles it.
-
-##### Job Latency
-
-Is the job execution any slower if you run the same query via Genie - as opposed to running it on the hive prompt on the query cluster? The answer is yes - by a few seconds. 
-This is because all the job dependencies have to be uploaded/download from S3, and job logs have to be archived to S3 after job submission is complete. 
-Users will notice this on adhoc queries (e.g. via the UI), but it shouldn't be be a significant overhead for batch/scheduled jobs.
-
-##### Where Are My Logs?
-
-Look inside the outputURI of the job. All the job status information ends up in the standard error log. If you end up with a zero-byte stdout log and the job claims it is succeeded,
-you may just have run a query with no results - you can look into the stderr logs to confirm.
-
-In summary, you should look at the stderr logs for the status of a running job during execution (to figure out the % done).
+Examples can be found on the [pypi page](https://pypi.python.org/pypi/nflx-genie-client) for the client.
