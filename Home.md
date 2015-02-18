@@ -19,4 +19,5 @@ overloaded. Genie allows the use of a group of machines which can increase and d
 increasing load, providing a very scalable solution.
 
 Please browse around this Wiki to get yourself acquainted with Genie or if you want to quickly try it out check out our
-Docker image to run an example without a full installation.
+[Docker](https://github.com/Netflix-Skunkworks/zerotodocker/wiki/Genie) image to run an example without a full
+installation.

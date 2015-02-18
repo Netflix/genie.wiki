@@ -1,6 +1,6 @@
 These instructions walk through setting up Genie from scratch. If you just want to quickly evaluate Genie
-it's recommended you check out the Genie Docker image. Also seeing the Dockerfile for the release will help
-understand the instructions contained in here further.
+it's recommended you check out the [Genie Docker image](https://github.com/Netflix-Skunkworks/zerotodocker/wiki/Genie).
+Also seeing the Dockerfile for the release will help understand the instructions contained in here further.
 
 ## Assumptions
 
@@ -266,4 +266,4 @@ Note that the CATALINA_OPTS environment variable must be set, and available to t
 
 See the [[User Guide]] for more information on using Genie.
 
-See the Docker image for an end to end example.
+See the [Docker](https://github.com/Netflix-Skunkworks/zerotodocker/wiki/Genie) image for an end to end example.

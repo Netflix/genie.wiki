@@ -3,6 +3,7 @@
 * [[Setup]]
 * [[Customization and Options]]
 * [[User Guide]]
+* [[Example]]
 * [[How to Contribute]]
 * [[FAQ]]
 * API Docs

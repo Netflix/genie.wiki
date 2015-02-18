@@ -1,6 +1,6 @@
 Below are some questions we've frequently been asked about Genie. If you have a question you don't see here or
-elsewhere on the wiki feel free to submit a question to the
-[Google Group](https://groups.google.com/forum/#!forum/genie-hadoop).
+elsewhere on the wiki feel free to submit a question to the [Google Group]
+(https://groups.google.com/forum/#!forum/genieoss).
 
 ## Is Genie a scheduler?
 
@@ -10,7 +10,7 @@ job. Genie doesn’t schedule or run workflows. At Netflix we use an enterprise 
 fair share or capacity schedulers either. We think of Genie as a resource match-maker, since it matches a user job to
 an appropriate cluster based on the job parameters, and cluster properties.
 
-## Does Genie provision, launch, and manage clusters?
+## Does Genie provision, launch and manage clusters?
 
 Genie is not a resource manager per se - it doesn’t provision or launch clusters, and neither does it scale clusters up
 and down based on their utilization. Instead, Genie is a repository of clusters, commands and applications with API's
