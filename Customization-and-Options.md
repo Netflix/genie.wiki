@@ -8,7 +8,55 @@ You can look at the prod Spring profile in [genie-jpa.xml]
 (https://github.com/Netflix/genie/blob/2.1.0/genie-server/src/main/resources/genie-jpa.xml) for an example on how to
 set up MySQL/DBCP2.
 
-## Running Jobs as another User
+## Job Managers
+
+Genie uses a set of classes which implement the [Job Manager Interface]
+(https://github.com/Netflix/genie/blob/2.1.0/genie-server/src/main/java/com/netflix/genie/server/jobmanager/JobManager.java)
+, to implement the logic to run jobs on a particular Cluster type. This usually includes setting up environment
+variables and other environmental things before running a job or specific things needed to kill a job.
+
+The [YarnJobManagerImpl]
+(https://github.com/Netflix/genie/blob/develop/genie-server/src/main/java/com/netflix/genie/server/jobmanager/impl/YarnJobManagerImpl.java)
+and [PrestoJobManagerImpl]
+(https://github.com/Netflix/genie/blob/develop/genie-server/src/main/java/com/netflix/genie/server/jobmanager/impl/PrestoJobManagerImpl.java)
+are used to run jobs on clusters of types Yarn and Presto respectively. If you want to provide your own you can change
+these or implement new ones for different cluster types. This mapping is controlled by the following properties:
+
+    # Cluster Type to JobManager mapping
+    # Format: com.netflix.genie.server.job.manager.<clusterType>.impl=<JobManagerImpl class>
+    com.netflix.genie.server.job.manager.yarn.impl=com.netflix.genie.server.jobmanager.impl.YarnJobManagerImpl
+    com.netflix.genie.server.job.manager.presto.impl=com.netflix.genie.server.jobmanager.impl.PrestoJobManagerImpl
+
+If you implement your own you'll want to assign it a type. For example lets use Spark. You would add a property
+```com.netflix.genie.server.job.manager.spark.impl``` and set it to the implementation of your class. Then when you
+configure your cluster for Spark you set the jobType field to be spark. At runtime when this cluster is chosen Genie
+will look for the above new property and use Spring to create a new instance for running your job.
+
+## Copy and Mkdir Commands
+
+Genie copies various files during job execution. Some of these files include cluster configurations, application
+clients, scripts, etc. To do this the various Job Managers set a copy command for the  [job launcher]
+(https://github.com/Netflix/genie/blob/2.1.0/genie-web/conf/system/apps/genie/bin/joblauncher.sh) to use during
+execution. These commands by default in the [properties file]
+(https://github.com/Netflix/genie/blob/2.1.0/genie-web/src/main/resources/genie.properties) are set to use the Hadoop
+fs command. If the Hadoop binaries aren't installed on your Genie node or you'd just prefer to plug in your own
+functionality you are free to do so. Your copy command just needs to take in the standard ```src``` and ```dst```
+arguments. The ```mkdir``` command needs to take in the path of the directory to create.
+
+The default properties to change are these:
+
+    com.netflix.genie.server.job.manager.yarn.command.cp
+    com.netflix.genie.server.job.manager.yarn.command.mkdir
+    com.netflix.genie.server.job.manager.presto.command.cp
+    com.netflix.genie.server.job.manager.presto.command.mkdir
+
+Internally within Netflix we actually have a custom script which interacts directly with AWS and S3 rather than using
+the Hadoop commands.
+
+If you develop your own [Job Manager](#Job-Managers) you'll want to create a copy and mkdir command variables for that
+as well.
+
+## Running Jobs as Another User
 
 Genie runs Hadoop jobs as the user and group specified using the HADOOP_USER_NAME environment variable. If you are
 running Genie on an instance that doesn't have the users/groups, this is likely to fail. If you are comfortable, you
@@ -80,19 +128,6 @@ Eureka integration enabled, review/update the following properties in [genie.pro
 
     # max running jobs on instance that jobs can be forwarded to
     com.netflix.genie.server.max.idle.host.threshold=27
-
-## Job Managers
-
-The following configs provide the class to be used that implements the Genie [Job Manager Interface]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-server/src/main/java/com/netflix/genie/server/jobmanager/JobManager.java)
-, and contains the logic to run jobs on a particular Cluster type. The YarnJobManagerImpl and
-PrestoJobManagerImpl (already implemented) are used to run jobs on clusters of types Yarn and Presto respectively.
-If you want to provide your own you can change these or implement new ones for different cluster types.
-
-    # Cluster Type to JobManager mapping
-    # Format: com.netflix.genie.server.job.manager.<clusterType>.impl=<JobManagerImpl class>
-    com.netflix.genie.server.job.manager.yarn.impl=com.netflix.genie.server.jobmanager.impl.YarnJobManagerImpl
-    com.netflix.genie.server.job.manager.presto.impl=com.netflix.genie.server.jobmanager.impl.PrestoJobManagerImpl
 
 ## Cloud Security
 
