@@ -9,6 +9,24 @@ Deployment” section below.
 
     {
         id: "sqoop145",
+        version: "1.4.5",
+        user: "tgianos",
+        name: "sqoop",
+        status: "ACTIVE",
+        envPropFile: "s3://aS3Bucket/sqoop/sqoop145.env",
+        jars: [
+            "s3://aS3Bucket/sqoop/sqoop-1.4.5.tar.gz"
+        ],
+        tags: [
+            "type:sqoop",
+            "ver:1.4.5"
+        ]
+    }
+
+Blah
+
+    {
+        id: "sqoop145",
         created: "2015-02-18T23:21:13Z",
         updated: "2015-02-19T00:05:53Z",
         version: "1.4.5",
@@ -38,6 +56,23 @@ runtime.
 
     {
         id: "sqoop145",
+        version: "1.4.5",
+        user: "tgianos",
+        name: "sqoop",
+        status: "ACTIVE",
+        executable: "jars/bin/sqoop",
+        jobType: "sqoop",
+        tags: [
+            "type:sqoop",
+            "data:prod",
+            "data:test",
+        ]
+    }
+
+Blah
+
+    {
+        id: "sqoop145",
         created: "2015-02-19T00:05:52Z",
         updated: "2015-02-20T00:48:12Z",
         version: "1.4.5",
@@ -61,6 +96,28 @@ runtime.
 
 It stores all the details of an execution cluster including connection information, properties, etc. Some cluster
 examples are Hadoop 2, Spark, Presto, etc. Every cluster can be linked to a set of commands that it can run.
+
+    {
+        id: "bdp_h2query_20150219_185356",
+        version: "2.4.0",
+        user: "tgianos",
+        name: "h2query",
+        status: "UP",
+        clusterType: "yarn",
+        configs: [
+            "s3://aS3Bucket/users/bdp/h2query/20150219/185356/genie/hdfs-site.xml",
+            "s3://aS3Bucket/users/bdp/h2query/20150219/185356/genie/mapred-site.xml",
+            "s3://aS3Bucket/users/bdp/h2query/20150219/185356/genie/yarn-site.xml",
+            "s3://aS3Bucket/users/bdp/h2query/20150219/185356/genie/core-site.xml"
+        ],
+        tags: [
+            "type:yarn",
+            "ver:2.4.0",
+            "sched:adhoc"
+        ]
+    }
+
+Blah
 
     {
         id: "bdp_h2query_20150219_185356",
