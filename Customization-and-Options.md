@@ -29,8 +29,8 @@ these or implement new ones for different cluster types. This mapping is control
 
 If you implement your own you'll want to assign it a type. For example lets use Spark. You would add a property
 ```com.netflix.genie.server.job.manager.spark.impl``` and set it to the implementation of your class. Then when you
-configure your cluster for Spark you set the jobType field to be spark. At runtime when this cluster is chosen Genie
-will look for the above new property and use Spring to create a new instance for running your job.
+configure your cluster for Spark you set the ```clusterType``` field to be spark. At runtime when this cluster is
+chosen Genie will look for the above new property and use Spring to create a new instance for running your job.
 
 ## Copy and Mkdir Commands
 

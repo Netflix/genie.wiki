@@ -1,5 +1,6 @@
 * [[Home]]
 * [[How Genie Works]]
+* [[Data Model]]
 * [[Setup]]
 * [[Customization and Options]]
 * [[User Guide]]
