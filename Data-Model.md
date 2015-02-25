@@ -1,11 +1,41 @@
-The new data model consists of the following entities:
+## Introduction
 
-## Application
+The Genie data model was built to support adding new clients to your system without rebuilding or redeploying Genie. A
+generic data model consisting of four entities accomplishes this. These entities are explained in more detail below
+along with some examples of how they could be used.
 
-It provides all the components required to install a command executable on Genie instances at runtime. This includes
-the location of the jars and binaries, additional configuration files, an environment setup file, etc. Internally we
-have our Presto client binary configured as an application. A more thorough explanation is provided in the “Our Current
-Deployment” section below.
+## Entities
+
+### Application
+
+The first entity to talk about is an application. During development an application was originally intended to support
+the ability to run multiple computation engines for the same command in Genie. For example we wanted to have one
+command Pig and then link MR2 and Tez applications to it and allow users to select which execution engine to use when
+submitting a job. It was quickly determined this was too complicated and cumbersome relative to any benefit it
+provided. Applications were then re-purposed to be linked to commands in order for binaries and configurations to be
+downloaded and configured at runtime to setup a client. Within Netflix this is frequently used to deploy new clients
+without redeploying a Genie cluster.
+
+An application (as of version 2.1.0) consists of the following fields. This documentation is taken from the Genie REST
+API documentation found [here](http://netflix.github.io/genie/docs/api/#!/applications/createApplication).
+
+    {
+        jars (Set[string], optional): Any jars needed to run this application which will be downloaded pre use,
+        tags (Set[string]): the tags associated with this application,
+        envPropFile (string, optional): A file location with environment variables or other settings which will be downloaded and sourced before application used,
+        status (ApplicationStatus) = ['ACTIVE' or 'DEPRECATED' or 'INACTIVE']: The current status of this application,
+        configs (Set[string], optional): All the configuration files needed for this application which will be downloaded pre-use,
+        name (string): The name to use,
+        user (string): User who created/owns this object,
+        version (string): The version number,
+        id (string, optional): The unique id of this resource. If one is not provided it is created internally,
+        created (string, optional): When this resource was created. Set automatically by system,
+        updated (string, optional): When this resource was last updated. Set automatically by system
+    }
+
+A concrete example of this taken from the Netflix configuration of a [Sqoop](http://sqoop.apache.org/) application is
+shown below. This is the payload that would be sent to the [createApplication]
+(http://netflix.github.io/genie/docs/api/#!/applications/createApplication) API.
 
     {
         id: "sqoop145",
@@ -23,7 +53,13 @@ Deployment” section below.
         ]
     }
 
-Blah
+Breaking down a couple details in this example. All the Sqoop version 1.4.5 libraries were zipped up into
+```sqoop-1.4.5.tar.gz``` and stored in S3. At runtime when a command using this application is chosen to run a job
+Genie, using its configured copy command, pulls down this zip along with the envPropFile. The envPropFile contains a
+script which will unzip the downloaded zip file in the proper place within the job working directory so everything is
+available in the classpath for the command to execute. The script is sourced before the job is run. Also
+a couple of tags were added to help locate the command in searches. Below is the result of the createApplication call
+where Genie has added system fields about when it was created, updated and some tags corresponding to id and name.
 
     {
         id: "sqoop145",
@@ -46,13 +82,46 @@ Blah
         ]
     }
 
-## Command
+Applications should be used to dynamically install clients and decouple their deployment from Genie deployment and are
+optional. You can have commands without a linked application.
 
-It encapsulates the configuration details of an executable that is invoked by Genie to submit jobs to the clusters.
-This includes the path to the executable, the environment variables, configuration files, etc. Some examples are Hive,
-Pig, Presto and Sqoop. If the executable is already installed on the Genie node, configuring a command is all that is
-required. If the executable isn’t installed, a command can be linked to an application in order to install it at
-runtime.
+### Command
+
+Commands can be thought of as what you would execute if you were sitting at the command line interface and wanted to
+run a process on your execution cluster. What would you execute? What dependencies would you need? What clusters can
+you run the command on? This is the use case for the Command entity.
+
+A Command (as of version 2.1.0) consists of the following fields. This documentation is taken from the Genie REST
+API documentation found [here](http://netflix.github.io/genie/docs/api/#!/commands/createCommand).
+
+    {
+        tags (Set[string]): All the tags associated with this command,
+        executable (string): Location of the executable for this command,
+        envPropFile (string, optional): Location of a property file which will be downloaded and sourced before command execution,
+        status (CommandStatus) = ['ACTIVE' or 'DEPRECATED' or 'INACTIVE']: The status of the command,
+        configs (Set[string], optional): Locations of all the configuration files needed for this command which will be downloaded,
+        jobType (string, optional): Job type of the command. eg: hive, pig , hadoop etc,
+        name (string): The name to use,
+        user (string): User who created/owns this object,
+        version (string): The version number,
+        id (string, optional): The unique id of this resource. If one is not provided it is created internally,
+        created (string, optional): When this resource was created. Set automatically by system,
+        updated (string, optional): When this resource was last updated. Set automatically by system
+    }
+
+The most important fields in this entity are tags and the executable. The tags will be used when a job is submitted.
+The job will be submitted with a set of ```command criteria``` tags. This set of tags will matched against all commands
+registered in the system. If a matching set is found this is the command that will be used to execute the job. The
+executable is the actual command executed in the job working directory to launch the job process. It can be relative
+to the job working directory if the client is configured dynamically via an application or absolute if a client is
+pre-installed on the Genie node. ```Configs``` can also be added if necessary. An example of this would be the location
+of a ```hive-site.xml``` file for a hive command.
+
+A concrete example of a command is shown below. Continuing our Sqoop example from the [Application](#Application)
+section. This is the payload sent to the [createCommand]
+(http://netflix.github.io/genie/docs/api/#!/commands/createCommand) API. After the command is registered it is linked
+with the sqoop application using the [setApplicationForCommand]
+(http://netflix.github.io/genie/docs/api/#!/commands/setApplicationForCommand) API.
 
     {
         id: "sqoop145",
@@ -69,7 +138,9 @@ runtime.
         ]
     }
 
-Blah
+Note that the executable is ```jars/bin/sqoop```. This means that the executable is relative to the job working
+directory and it's where the above Sqoop application installed the binary via the ```envPropFile```. After creation
+the Sqoop command will look something like this:
 
     {
         id: "sqoop145",
@@ -92,10 +163,43 @@ Blah
         ]
     }
 
-## Cluster
+You can have any number of commands configured in the system. They should then be linked to the clusters they should
+execute on. Clusters are explained next.
 
-It stores all the details of an execution cluster including connection information, properties, etc. Some cluster
-examples are Hadoop 2, Spark, Presto, etc. Every cluster can be linked to a set of commands that it can run.
+### Cluster
+
+A cluster stores all the details of an execution cluster including connection information, properties, etc. Some cluster
+examples are Hadoop, Spark, Presto, etc. Every cluster can be linked to a set of commands that it can run.
+
+A Cluster (as of version 2.1.0) consists of the following fields. This documentation is taken from the Genie REST
+API documentation found [here](http://netflix.github.io/genie/docs/api/#!/clusters/createCluster).
+
+    {
+        tags (Set[string]): The tags associated with this cluster,
+        status (ClusterStatus) = ['UP' or 'OUT_OF_SERVICE' or 'TERMINATED']: The status of the cluster,
+        clusterType (string): The type of the cluster to use to figure out the job manager for this cluster. e.g.: yarn, presto, mesos etc. The mapping to a JobManager will be specified using the property: com.netflix.genie.server.job.manager.<clusterType>.impl,
+        configs (Set[string]): All the configuration files needed for this cluster which will be downloaded pre-use,
+        name (string): The name to use,
+        user (string): User who created/owns this object,
+        version (string): The version number,
+        id (string, optional): The unique id of this resource. If one is not provided it is created internally,
+        created (string, optional): When this resource was created. Set automatically by system,
+        updated (string, optional): When this resource was last updated. Set automatically by system
+    }
+
+Beyond the standard set of required things (name, user, version) there are a few important fields to pay attention to
+here. ```Tags```, like with tags in a command, are important for job execution. Jobs will pass in various sets of tags which
+should match one of your clusters. A matching cluster and command linked to that cluster need to be found in order to
+successfully launch a job.  ```ClusterType``` is important so Genie knows which ```JobManager``` to use during
+execution. It is mapped via one of the ```com.netflix.genie.server.job.manager.<clusterType>.impl``` properties in
+```genie.properties```. ```Configs``` will contain any configuration files that should be placed in the job conf
+directory and usually include things like the ```*-site.xml``` files for Hadoop clusters.
+
+A concrete example of a cluster is shown below. Continuing our Sqoop example from the [Application](#Application) and
+[Command](#Command) sections we'll be registering a Hadoop cluster. This is the payload sent to the [createCluster]
+(http://netflix.github.io/genie/docs/api/#!/clusters/createCluster) API. After the cluster is registered the Sqoop
+command should be linked to the cluster via the [addCommandsForCluster]
+(http://netflix.github.io/genie/docs/api/#!/clusters/addCommandsForCluster) API.
 
     {
         id: "bdp_h2query_20150219_185356",
@@ -117,7 +221,11 @@ examples are Hadoop 2, Spark, Presto, etc. Every cluster can be linked to a set 
         ]
     }
 
-Blah
+In this example when the cluster was brought up in EMR the four pertinent ```*-site.xml``` files were uploaded to S3 so
+they can be downloaded by Genie. They're added here to be saved. Also the tags are namespaced (you don't have to do
+this) to show that this cluster  is an adhoc cluster which is of type yarn. The ```clusterType``` field set to yarn
+will map to whatever class is set for the property ```com.netflix.genie.server.job.manager.yarn.impl``` in
+```genie.properties```. After the cluster has successfully been registered in Genie it will look something like this:
 
     {
         id: "bdp_h2query_20150219_185356",
@@ -143,12 +251,77 @@ Blah
         ]
     }
 
-## Job
+Once a cluster has been linked to a command your Genie instance is ready to start running jobs. The job entity is
+described in the following section.
 
-It contains all the details of a job request and execution including any command line arguments. Based on the request
+### Job
+
+A job contains all the details of a job request and execution including any command line arguments. Based on the request
 parameters, a cluster and command combination is selected for execution. Job requests can also supply necessary files
-to Genie either as attachments or via the file dependencies field, if they already exist in an accessible file system.
-As a job executes, its details are recorded in the job record.
+to Genie either as attachments or via the file dependencies field if they already exist in an accessible file system.
+As a job executes, its details are recorded in the job record within the Genie database.
+
+A Job (as of version 2.1.0) consists of the following fields. This documentation is taken from the Genie REST
+API documentation found [here](http://netflix.github.io/genie/docs/api/#!/jobs/submitJob).
+
+    Job {
+        hostName (string, optional): The genie host where the job is being run or was run. Set automatically by system,
+        tags (Set[string], optional): Any tags a user wants to add to the job to help with discovery of job later,
+        commandArgs (string): Command line arguments for the job. e.g. -f hive.q,
+        attachments (Set[FileAttachment], optional): Attachments sent as a part of job request. Can be used as command line arguments,
+        commandId (string, optional): Id of the command that this job is using to run or ran with. Set automatically by system,
+        fileDependencies (string, optional): Dependent files for this job to run. Will be downloaded from s3/hdfs before job starts,
+        envPropFile (string, optional): Path to a shell file which is sourced before job is run where properties can be set,
+        statusMsg (string, optional): A status message about the job. Set automatically by system,
+        email (string, optional): Email address to send notifications to on job completion,
+        outputURI (string, optional): The URI where to find job output. Set automatically by system,
+        applicationName (string, optional): Name of the application that this job is using to run or ran with. Set automatically by system,
+        group (string, optional): Group name of the user who submitted this job,
+        status (JobStatus, optional) = ['INIT' or 'RUNNING' or 'SUCCEEDED' or 'KILLED' or 'FAILED']: The current status of the job. Set automatically by system,
+        forwarded (boolean, optional): Whether this job was forwarded or not. Set automatically by system,
+        processHandle (integer, optional): The process handle. Set by system,
+        killURI (string, optional): The URI to use to kill the job. Set automatically by system,
+        exitCode (integer, optional): The exit code of the job. Set automatically by system,
+        disableLogArchival (boolean, optional): Boolean variable to decide whether job should be archived after it finishes defaults to true,
+        applicationId (string, optional): Id of the application that this job is using to run or ran with. Set automatically by system,
+        description (string, optional): Description specified for the job,
+        executionClusterName (string, optional): Name of the cluster where the job is running or was run. Set automatically by system,
+        executionClusterId (string, optional): Id of the cluster where the job is running or was run. Set automatically by system,
+        commandName (string, optional): Name of the command that this job is using to run or ran with. Set automatically by system,
+        started (string, optional): The start time of the job. Set automatically by system,
+        finished (string, optional): The end time of the job. Initialized at 0. Set automatically by system,
+        clientHost (string, optional): The hostname of the client submitting the job. Set automatically by system,
+        archiveLocation (string, optional): Where the logs were archived. Set automatically by system,
+        clusterCriterias (array[ClusterCriteria]): List of criteria containing tags to use to pick a cluster to run this job, evaluated in order,
+        commandCriteria (Set[string]): List of criteria containing tags to use to pick a command to run this job,
+        name (string): The name to use,
+        user (string): User who created/owns this object,
+        version (string): The version number,
+        id (string, optional): The unique id of this resource. If one is not provided it is created internally,
+        created (string, optional): When this resource was created. Set automatically by system,
+        updated (string, optional): When this resource was last updated. Set automatically by system
+    }
+    FileAttachment {
+        name (string): The name of the file,
+        data (array[byte]): The bytes of the attachment
+    }
+    ClusterCriteria {
+        tags (Set[string]): The tags which are ANDed together to select a viable cluster for the job
+    }
+
+Many of these fields are optional or set by Genie after the job has been submitted so don't be overwhelmed or think
+they all need to be set in order to submit a job. An example is provided below showing the limited set of things
+needed. The important fields are ```commandArgs``` which will be appended to your [Command](#Command) executable at
+job launch. Additionally you can provide file dependencies via the ```fileDependencies``` field if they already exist
+in a file system or via ```attachments``` which will transfer the file(s) to the job working directory. The set of
+```clusterCriterias``` provide the sets of tags which will determine which cluster this job is run on. They're sent as
+a list in preference order. So the first set of tags is attempted to be matched, then the second, then so on. This is
+in conjunction with the ```commandCriteria``` tags. In other words in order to successfully run a job your system
+must have a cluster which has, as at least a subset of its tags, one set of the tags in ```clusterCriterias``` as well
+as a command linked to that cluster which has, at least as a subset of its tags, the ```commandCriteria``` tags. It is
+a mouthful but hopefully a concrete example helps.
+
+Below is a Job object sent to the [submitJob](http://netflix.github.io/genie/docs/api/#!/jobs/submitJob) API.
 
     {
         version: "NA",
@@ -177,7 +350,30 @@ As a job executes, its details are recorded in the job record.
         ]
     }
 
-Blah
+Some things to note. There are two sets of ```commandCriteria```. If you look back at the cluster registered in the
+[Cluster](#Cluster) section you'll see it has tags :
+
+    "genie.id:bdp_h2query_20150219_185356",
+    "genie.name:h2query",
+    "type:yarn",
+    "ver:2.4.0",
+    "sched:adhoc"
+
+It's easy to see that the first set of ```clusterCriteria``` will match a subset of the Cluster tags. Now the
+```commandCriteria``` if you look back to the [Command](#Command) section you'll see it was registered with tags:
+
+    "genie.id:sqoop145",
+    "genie.name:sqoop",
+    "type:sqoop",
+    "data:prod",
+    "data:test"
+
+type:sqoop and ver:1.4.5 were all that was requested by the job so it will match this command and cluster combination
+as they were linked. So now we have the cluster and command to run against that cluster. What should we run? Well that
+was provided by the ```commandArgs```. It's been taken out here since it had internal data but it was standard Sqoop
+arguments that could be replaced by your use case. We also tagged the job itself with ```sqoop``` so we could easily
+search for it later along with other sqoop jobs. After the job is submitted Genie will execute it and update the job
+object in the database. After job completion the object will look something like this:
 
     {
         id: "01259902-af71-11e4-bb44-0a03223debf4",
@@ -233,4 +429,15 @@ Blah
         forwarded: false,
         archiveLocation: "s3://aS3Bucket/genie/logs/01259902-af71-11e4-bb44-0a03223debf4"
     }
+
+Now all those other fields from the model are filled in. We can see the final job status, where job results are using
+the ```outputURI``` and other important information.
+
+## Conclusion
+
+Hopefully this guide provides insight into how the Genie data model is thought out and works together. It is meant to
+be very generic and support as many use cases as possible without modifications to the Genie codebase.
+
+If you have further questions don't hesitate to reach out on the [Google Group]
+(https://groups.google.com/forum/#!forum/genieoss).
 

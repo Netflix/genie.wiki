@@ -20,7 +20,7 @@ REST-ful interprocess communication
 ## Where to Get it
 
 Genie can be downloaded from [Maven Central]
-(http://repo1.maven.org/maven2/com/netflix/genie/genie-web/2.1.0/genie-web-2.1.0.war) or cloned from [Github]
+(http://repo1.maven.org/maven2/com/netflix/genie/genie-web) or cloned from [Github]
 (https://github.com/Netflix/genie), built, and deployed into a container such as [Tomcat](http://tomcat.apache.org/).
 
 ## Typical Cluster Registration at Netflix
