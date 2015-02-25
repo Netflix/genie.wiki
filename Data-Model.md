@@ -8,11 +8,7 @@ along with some examples of how they could be used.
 
 ### Application
 
-The first entity to talk about is an application. During development an application was originally intended to support
-the ability to run multiple computation engines for the same command in Genie. For example we wanted to have one
-command Pig and then link MR2 and Tez applications to it and allow users to select which execution engine to use when
-submitting a job. It was quickly determined this was too complicated and cumbersome relative to any benefit it
-provided. Applications were then re-purposed to be linked to commands in order for binaries and configurations to be
+The first entity to talk about is an application. Applications are linked to commands in order for binaries and configurations to be
 downloaded and configured at runtime to setup a client. Within Netflix this is frequently used to deploy new clients
 without redeploying a Genie cluster.
 
