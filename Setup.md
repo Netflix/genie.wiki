@@ -46,7 +46,7 @@ these jobs respectively.
 ### Download the Binary (Recommended)
 
 The Genie releases have been uploaded to Maven central. You can download the Genie WAR
-[here](http://repo1.maven.org/maven2/com/netflix/genie/genie-web/2.1.0/genie-web-2.1.0.war).
+[here](http://jcenter.bintray.com/com/netflix/genie/genie-web/2.1.0/genie-web-2.1.0.war).
 
 ### Build From Source
 
@@ -167,27 +167,30 @@ Default servlet should look something like this when you're done
 ### Modify Database Connection Settings (Optional)
 
 If you don't want to run against the in memory database, aren't using MySQL or your MySQL isn't running on localhost
-you'll need to modify the databse configuration. Genie uses [Spring](http://spring.io/) for various functionality
-including the data access layer. Database connection information is stored in the genie-jpa.xml file within the
-genie-server-2.1.0.jar of the lib directory. To modify it do the following.
+you'll need to modify the database configuration. Genie uses [Spring](http://spring.io/) for various functionality
+including the data access layer. Database connection information is stored in the genie-jpa.xml file.
 
-    mkdir /tmp/genie-server &&\
-    cp $CATALINA_HOME/webapps/ROOT/WEB-INF/lib/genie-server-2.1.0.jar /tmp/genie-server/ &&\
-    cd /tmp/genie-server/ &&\
-    jar xf genie-server-2.0.0.jar &&\
-    rm genie-server-2.0.0.jar
+You'll find the file in ```$CATALINA_HOME/webapps/ROOT/WEB-INF/classes```
 
 Edit your configurations as needed. If you're not using MySQL you'll have to chnage the driver class. The connection
 url will have to be changed if it's not localhost. Currently password is set to nothing so if you have one configured
 you should set it. Note if you want to use MySQL you'll need to change the spring active profile at runtime which is
 described below.
 
-When you're done editing the file you can zip the jar back up and put it back in the webapp.
+### Update Swagger Endpoint (Optional)
 
-    jar cf genie-server-2.1.0.jar * &&\
-    mv genie-server-2.1.0.jar $CATALINA_HOME/webapps/ROOT/WEB-INF/lib/ &&\
-    cd $CATALINA_HOME &&\
-    rm -rf /tmp/genie-server
+Genie ships with integration with [Swagger](http://swagger.io/). By default the Swagger servlet endpoint is at
+```http://localhost:7001/genie/api-docs```. If you want your install of Genie to support the Swagger UI, located at
+```http://{genieHost}:{port}/docs/api```, you'll need to modify two things.
+
+On line 53 of ```$CATALINA_HOME/webapps/ROOT/WEB-INF/web.xml``` modify ```http://localhost:7001/genie``` to match your
+hostname and port. Leave ```/genie``` on there as it is where the Genie REST endpoint is mounted.
+
+Then in ```$CATALINA_HOME/webapps/ROOT/docs/api/index.html``` modify all occurrences of localhost and 7001 to match
+your deployment.
+
+Once you've made these changes when you bring up Genie you can navigate to ```http://{genieHost}:{port}/docs/api``` to
+begin using the Swagger UI.
 
 ### Download Genie Scripts
 

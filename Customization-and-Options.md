@@ -5,7 +5,7 @@ which is not recommended for production use. At Netflix, we use MySQL ([RDS](htt
 [DBCP2](http://commons.apache.org/proper/commons-dbcp/) for connection pooling.
 
 You can look at the prod Spring profile in [genie-jpa.xml]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-server/src/main/resources/genie-jpa.xml) for an example on how to
+(https://github.com/Netflix/genie/blob/2.1.0/genie-web/src/main/resources/genie-jpa.xml) for an example on how to
 set up MySQL/DBCP2.
 
 ## Job Managers
