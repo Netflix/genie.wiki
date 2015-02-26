@@ -207,7 +207,7 @@ Download all the Genie scripts that are used to run jobs
     wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/2.1.0/genie-web/conf/system/apps/genie/bin/timeout3' &&\
     chmod 755 $GENIE_HOME/timeout3
 
-On line 76 of ```joblauncher.sh``` you may have to modify the hadoop conf location. Older Hadoop distros have
+On line 228 of ```joblauncher.sh``` you may have to modify the hadoop conf location. Older Hadoop distros have
 ```$HADOOP_HOME/conf/``` and newer ones seem to store their conf files in ```$HADOOP_HOME/etc/hadoop/```.
 
 ### Modify Genie Properties
@@ -261,7 +261,7 @@ Note that the CATALINA_OPTS environment variable must be set, and available to t
     * Should list the job working directories that have been run on the node. Empty initially.
 * [Karyon](https://github.com/Netflix/karyon) admin console: ```http://<genie_host>:8077```
     * You can view the various properties, jars, JMX metrics, etc from the admin console.
- 
+
 ## Use Genie
 
 See the [[User Guide]] for more information on using Genie.

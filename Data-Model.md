@@ -1,15 +1,15 @@
 ## Introduction
 
-The Genie data model was built to support adding new clients to your system without rebuilding or redeploying Genie. A
-generic data model consisting of four entities accomplishes this. These entities are explained in more detail below
-along with some examples of how they could be used.
+The Genie data model was built to support adding new job execution clients to your system without rebuilding or
+redeploying Genie. A generic data model consisting of four entities accomplishes this. These entities are explained in
+more detail below along with some examples of how they could be used.
 
 ## Entities
 
 ### Application
 
-The first entity to talk about is an application. Applications are linked to commands in order for binaries and configurations to be
-downloaded and configured at runtime to setup a client. Within Netflix this is frequently used to deploy new clients
+The first entity to talk about is an application. Applications are linked to commands in order for binaries and
+configurations to be downloaded and installed at runtime. Within Netflix this is frequently used to deploy new clients
 without redeploying a Genie cluster.
 
 An application (as of version 2.1.0) consists of the following fields. This documentation is taken from the Genie REST
@@ -54,8 +54,8 @@ Breaking down a couple details in this example. All the Sqoop version 1.4.5 libr
 Genie, using its configured copy command, pulls down this zip along with the envPropFile. The envPropFile contains a
 script which will unzip the downloaded zip file in the proper place within the job working directory so everything is
 available in the classpath for the command to execute. The script is sourced before the job is run. Also
-a couple of tags were added to help locate the command in searches. Below is the result of the createApplication call
-where Genie has added system fields about when it was created, updated and some tags corresponding to id and name.
+a couple of tags were added to help locate the application in searches. Below is the result of the createApplication
+call where Genie has added system fields about when it was created, updated and some tags corresponding to id and name.
 
     {
         id: "sqoop145",
@@ -78,8 +78,8 @@ where Genie has added system fields about when it was created, updated and some 
         ]
     }
 
-Applications should be used to dynamically install clients and decouple their deployment from Genie deployment and are
-optional. You can have commands without a linked application.
+Applications should be used to dynamically install clients and decouple their deployment from Genie and are optional.
+You can have commands without a linked application if the clients were pre-installed on the Genie node.
 
 ### Command
 
@@ -116,7 +116,7 @@ of a ```hive-site.xml``` file for a hive command.
 A concrete example of a command is shown below. Continuing our Sqoop example from the [Application](#Application)
 section. This is the payload sent to the [createCommand]
 (http://netflix.github.io/genie/docs/api/#!/commands/createCommand) API. After the command is registered it is linked
-with the sqoop application using the [setApplicationForCommand]
+with the Sqoop application using the [setApplicationForCommand]
 (http://netflix.github.io/genie/docs/api/#!/commands/setApplicationForCommand) API.
 
     {
@@ -159,7 +159,7 @@ the Sqoop command will look something like this:
         ]
     }
 
-You can have any number of commands configured in the system. They should then be linked to the clusters they should
+You can have any number of commands configured in the system. They should then be linked to the clusters they can
 execute on. Clusters are explained next.
 
 ### Cluster
@@ -184,9 +184,9 @@ API documentation found [here](http://netflix.github.io/genie/docs/api/#!/cluste
     }
 
 Beyond the standard set of required things (name, user, version) there are a few important fields to pay attention to
-here. ```Tags```, like with tags in a command, are important for job execution. Jobs will pass in various sets of tags which
-should match one of your clusters. A matching cluster and command linked to that cluster need to be found in order to
-successfully launch a job.  ```ClusterType``` is important so Genie knows which ```JobManager``` to use during
+here. ```Tags```, like with tags in a command, are important for job execution. Jobs will pass in various sets of tags
+which should match one of your clusters. A matching cluster and command linked to that cluster need to be found in
+order to successfully launch a job.  ```ClusterType``` is important so Genie knows which ```JobManager``` to use during
 execution. It is mapped via one of the ```com.netflix.genie.server.job.manager.<clusterType>.impl``` properties in
 ```genie.properties```. ```Configs``` will contain any configuration files that should be placed in the job conf
 directory and usually include things like the ```*-site.xml``` files for Hadoop clusters.
@@ -248,13 +248,15 @@ will map to whatever class is set for the property ```com.netflix.genie.server.j
     }
 
 Once a cluster has been linked to a command your Genie instance is ready to start running jobs. The job entity is
-described in the following section.
+described in the following section. One important thing to note is that the list of commands linked to the cluster is a
+priority ordered list. That means if you have two pig commands available on your system for the same cluster the first
+one found in the list will be chosen.
 
 ### Job
 
 A job contains all the details of a job request and execution including any command line arguments. Based on the request
 parameters, a cluster and command combination is selected for execution. Job requests can also supply necessary files
-to Genie either as attachments or via the file dependencies field if they already exist in an accessible file system.
+to Genie either as attachments or using the file dependencies field if they already exist in an accessible file system.
 As a job executes, its details are recorded in the job record within the Genie database.
 
 A Job (as of version 2.1.0) consists of the following fields. This documentation is taken from the Genie REST
@@ -305,7 +307,7 @@ API documentation found [here](http://netflix.github.io/genie/docs/api/#!/jobs/s
         tags (Set[string]): The tags which are ANDed together to select a viable cluster for the job
     }
 
-Many of these fields are optional or set by Genie after the job has been submitted so don't be overwhelmed or think
+Many of these fields are optional, or set by Genie after the job has been submitted, so don't be overwhelmed or think
 they all need to be set in order to submit a job. An example is provided below showing the limited set of things
 needed. The important fields are ```commandArgs``` which will be appended to your [Command](#Command) executable at
 job launch. Additionally you can provide file dependencies via the ```fileDependencies``` field if they already exist
@@ -347,7 +349,7 @@ Below is a Job object sent to the [submitJob](http://netflix.github.io/genie/doc
     }
 
 Some things to note. There are two sets of ```commandCriteria```. If you look back at the cluster registered in the
-[Cluster](#Cluster) section you'll see it has tags :
+[Cluster](#Cluster) section you'll see it has the following tags:
 
     "genie.id:bdp_h2query_20150219_185356",
     "genie.name:h2query",
@@ -366,7 +368,7 @@ It's easy to see that the first set of ```clusterCriteria``` will match a subset
 
 type:sqoop and ver:1.4.5 were all that was requested by the job so it will match this command and cluster combination
 as they were linked. So now we have the cluster and command to run against that cluster. What should we run? Well that
-was provided by the ```commandArgs```. It's been taken out here since it had internal data but it was standard Sqoop
+was provided by the ```commandArgs```. It's been taken out here since it had Netflix data but it was standard Sqoop
 arguments that could be replaced by your use case. We also tagged the job itself with ```sqoop``` so we could easily
 search for it later along with other sqoop jobs. After the job is submitted Genie will execute it and update the job
 object in the database. After job completion the object will look something like this:
