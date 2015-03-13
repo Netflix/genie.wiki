@@ -16,9 +16,9 @@ Genie uses a set of classes which implement the [Job Manager Interface]
 variables and other environmental things before running a job or specific things needed to kill a job.
 
 The [YarnJobManagerImpl]
-(https://github.com/Netflix/genie/blob/develop/genie-server/src/main/java/com/netflix/genie/server/jobmanager/impl/YarnJobManagerImpl.java)
+(https://github.com/Netflix/genie/blob/master/genie-server/src/main/java/com/netflix/genie/server/jobmanager/impl/YarnJobManagerImpl.java)
 and [PrestoJobManagerImpl]
-(https://github.com/Netflix/genie/blob/develop/genie-server/src/main/java/com/netflix/genie/server/jobmanager/impl/PrestoJobManagerImpl.java)
+(https://github.com/Netflix/genie/blob/master/genie-server/src/main/java/com/netflix/genie/server/jobmanager/impl/PrestoJobManagerImpl.java)
 are used to run jobs on clusters of types Yarn and Presto respectively. If you want to provide your own you can change
 these or implement new ones for different cluster types. This mapping is controlled by the following properties:
 
