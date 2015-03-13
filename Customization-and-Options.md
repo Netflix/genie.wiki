@@ -11,7 +11,7 @@ set up MySQL/DBCP2.
 ## Job Managers
 
 Genie uses a set of classes which implement the [Job Manager Interface]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-server/src/main/java/com/netflix/genie/server/jobmanager/JobManager.java)
+(https://github.com/Netflix/genie/blob/master/genie-server/src/main/java/com/netflix/genie/server/jobmanager/JobManager.java)
 , to implement the logic to run jobs on a particular Cluster type. This usually includes setting up environment
 variables and other environmental things before running a job or specific things needed to kill a job.
 
@@ -36,9 +36,9 @@ chosen Genie will look for the above new property and use Spring to create a new
 
 Genie copies various files during job execution. Some of these files include cluster configurations, application
 clients, scripts, etc. To do this the various Job Managers set a copy command for the  [job launcher]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-web/conf/system/apps/genie/bin/joblauncher.sh) to use during
+(https://github.com/Netflix/genie/blob/master/genie-web/conf/system/apps/genie/bin/joblauncher.sh) to use during
 execution. These commands by default in the [properties file]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-web/src/main/resources/genie.properties) are set to use the Hadoop
+(https://github.com/Netflix/genie/blob/master/genie-web/src/main/resources/genie.properties) are set to use the Hadoop
 fs command. If the Hadoop binaries aren't installed on your Genie node or you'd just prefer to plug in your own
 functionality you are free to do so. Your copy command just needs to take in the standard ```src``` and ```dst```
 arguments. The ```mkdir``` command needs to take in the path of the directory to create.
@@ -61,7 +61,7 @@ as well.
 Genie runs Hadoop jobs as the user and group specified using the HADOOP_USER_NAME environment variable. If you are
 running Genie on an instance that doesn't have the users/groups, this is likely to fail. If you are comfortable, you
 may have Genie add users if they don't exist already. You can do so by un-commenting the following lines in the
-[joblauncher.sh](https://github.com/Netflix/genie/blob/2.1.0/genie-web/conf/system/apps/genie/bin/joblauncher.sh)
+[joblauncher.sh](https://github.com/Netflix/genie/blob/master/genie-web/conf/system/apps/genie/bin/joblauncher.sh)
 (Note that the user running Genie must be a sudoer for this to work):
 
     # Uncomment the following if you want Genie to create users if they don't exist already
@@ -79,7 +79,7 @@ this information.
 
 In the genie.properties, set the following property to false ```com.netflix.karyon.eureka.disable=true```, and then set
 up the [eureka-client.properties]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-web/src/main/resources/eureka-client.properties)
+(https://github.com/Netflix/genie/blob/master/genie-web/src/main/resources/eureka-client.properties)
 
 Before starting Tomcat, also append the following to CATALINA_OPTS (assuming you are running in the cloud)
 
@@ -88,7 +88,7 @@ Before starting Tomcat, also append the following to CATALINA_OPTS (assuming you
 ### Configure Genie Clients
 
 For Genie clients, you need to add a [genieClient.properties]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-common/src/main/resources/genie2Client.properties) to your CLASSPATH,
+(https://github.com/Netflix/genie/blob/master/genie-common/src/main/resources/genie2Client.properties) to your CLASSPATH,
 with the following settings (NOTE: Assumes you've named your app genie, if you've named it genie2 change names of file
 and properties to match):
 
@@ -99,7 +99,7 @@ and properties to match):
     genieClient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList
 
 Also configure the [eureka-client.properties]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-client/src/main/resources/eureka-client.properties) as follows:
+(https://github.com/Netflix/genie/blob/master/genie-client/src/main/resources/eureka-client.properties) as follows:
 
     # Service URLs for the Eureka server
     eureka.serviceUrl.default=http://<EUREKA_SERVER_HOST>:<EUREKA_SERVER_PORT>/eureka/v2/
@@ -112,7 +112,7 @@ For more details on how to set up Eureka, please consult the Eureka [Wiki](https
 
 Genie has a capability to automatically load-balance between nodes, if it has Eureka integration enabled. If you have
 Eureka integration enabled, review/update the following properties in [genie.properties]
-(https://github.com/Netflix/genie/blob/2.1.0/genie-web/src/main/resources/genie.properties):
+(https://github.com/Netflix/genie/blob/master/genie-web/src/main/resources/genie.properties):
 
     # max running jobs on this instance, after which 503s are thrown
     com.netflix.genie.server.max.running.jobs=30
