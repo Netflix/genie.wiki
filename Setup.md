@@ -57,7 +57,7 @@ Click on ```Files``` and navigate to ```genie-web/{version}``` and download the 
 You should first clone the source as follows
 
 ```
-git clone --branch {version tag e.g. 2.1.0} git@github.com:Netflix/genie.git
+git clone --branch {version} git@github.com:Netflix/genie.git
 ```
 
 If you are having trouble cloning from GitHub, check out
