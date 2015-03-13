@@ -4,7 +4,7 @@ Also seeing the Dockerfile for the release will help understand the instructions
 
 ## Assumptions
 
-* These instructions are for the current Genie release 2.1.0.
+* These instructions are for the current Genie release 2.1.x.
 * Installation is happening on a Linux based system.
 
 ## Prerequisites
@@ -45,8 +45,8 @@ these jobs respectively.
 
 ### Download the Binary (Recommended)
 
-The Genie releases have been uploaded to Maven central. You can download the Genie WAR
-[here](http://jcenter.bintray.com/com/netflix/genie/genie-web/2.1.0/genie-web-2.1.0.war).
+The Genie releases have been uploaded to JCenter. You can download the Genie WAR
+[here](https://bintray.com/netflixoss/maven/genie/_latestVersion).
 
 ### Build From Source
 
@@ -55,7 +55,7 @@ The Genie releases have been uploaded to Maven central. You can download the Gen
 You should first clone the source as follows
 
 ```
-git clone --branch 2.1.0 git@github.com:Netflix/genie.git
+git clone --branch {version tag e.g. 2.1.0} git@github.com:Netflix/genie.git
 ```
 
 If you are having trouble cloning from GitHub, check out
@@ -112,12 +112,12 @@ Also if Tomcat already has a ROOT app in ```$CATALINA_HOME/webapps``` you should
 
     mkdir $CATALINA_HOME/webapps/ROOT &&\
     cd $CATALINA_HOME/webapps/ROOT &&\
-    jar xf <where you downloaded or build the war>/genie-web-2.1.0.war
+    jar xf <where you downloaded or build the war>/genie-web-{version}.war
 
 ### Make genie-jobs and download listing formatting
 
     mkdir $CATALINA_HOME/webapps/genie-jobs &&\
-    wget -q -P $CATALINA_HOME/conf 'https://raw.githubusercontent.com/Netflix/genie/2.1.0/genie-web/conf/system/apps/tomcat/conf/listings.xsl'
+    wget -q -P $CATALINA_HOME/conf 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/tomcat/conf/listings.xsl'
 
 ### Enable Listings in Tomcat
 
@@ -201,13 +201,13 @@ this location in the property file configuration in the next section.
 Download all the Genie scripts that are used to run jobs
 
     mkdir -p $GENIE_HOME &&\
-    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/2.1.0/genie-web/conf/system/apps/genie/bin/jobkill.sh' &&\
+    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/genie/bin/jobkill.sh' &&\
     chmod 755 $GENIE_HOME/jobkill.sh &&\
-    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/2.1.0/genie-web/conf/system/apps/genie/bin/joblauncher.sh' &&\
+    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/genie/bin/joblauncher.sh' &&\
     chmod 755 $GENIE_HOME/joblauncher.sh &&\
-    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/2.1.0/genie-web/conf/system/apps/genie/bin/localCleanup.py' &&\
+    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/genie/bin/localCleanup.py' &&\
     chmod 755 $GENIE_HOME/localCleanup.py &&\
-    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/2.1.0/genie-web/conf/system/apps/genie/bin/timeout3' &&\
+    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/genie/bin/timeout3' &&\
     chmod 755 $GENIE_HOME/timeout3
 
 On line 228 of ```joblauncher.sh``` you may have to modify the hadoop conf location. Older Hadoop distros have
