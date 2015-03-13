@@ -46,7 +46,7 @@ these jobs respectively.
 ### Download the Binary (Recommended)
 
 The Genie releases have been uploaded to JCenter. You can download the Genie WAR
-[here](https://bintray.com/netflixoss/maven/genie/_latestVersion).
+[here](https://bintray.com/netflixoss/maven/genie/_latestVersion/view#files).
 
 ### Build From Source
 
