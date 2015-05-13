@@ -18,7 +18,8 @@ The following items should be installed and configured in order to successfully 
         * Oracle JDK is used at Netflix
     * [OpenJDK](http://openjdk.java.net/install/)
 * A servlet container such as [Apache Tomcat](http://tomcat.apache.org/) for deployment.
-    * Genie has only been tested with Tomcat 6.x in production at Netflix, so your mileage may vary with other versions.
+    * Servlet container needs to support Servlet spec 3.0+ due to use of some servlet 3 features
+    * Genie has only been tested with Tomcat 7.x in production at Netflix, so your mileage may vary with other versions.
     * Tomcat 7.x has been used for the Genie docker image.
 
 ### Required if Running any Hadoop Jobs
