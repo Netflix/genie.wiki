@@ -36,7 +36,7 @@ chosen Genie will look for the above new property and use Spring to create a new
 
 Genie copies various files during job execution. Some of these files include cluster configurations, application
 clients, scripts, etc. To do this the various Job Managers set a copy command for the  [job launcher]
-(https://github.com/Netflix/genie/blob/master/genie-web/conf/system/apps/genie/bin/joblauncher.sh) to use during
+(https://github.com/Netflix/genie/blob/master/root/apps/genie/bin/joblauncher.sh) to use during
 execution. These commands by default in the [properties file]
 (https://github.com/Netflix/genie/blob/master/genie-web/src/main/resources/genie.properties) are set to use the Hadoop
 fs command. If the Hadoop binaries aren't installed on your Genie node or you'd just prefer to plug in your own
@@ -61,7 +61,7 @@ as well.
 Genie runs Hadoop jobs as the user and group specified using the HADOOP_USER_NAME environment variable. If you are
 running Genie on an instance that doesn't have the users/groups, this is likely to fail. If you are comfortable, you
 may have Genie add users if they don't exist already. You can do so by un-commenting the following lines in the
-[joblauncher.sh](https://github.com/Netflix/genie/blob/master/genie-web/conf/system/apps/genie/bin/joblauncher.sh)
+[joblauncher.sh](https://github.com/Netflix/genie/blob/master/root/apps/genie/bin/joblauncher.sh)
 (Note that the user running Genie must be a sudoer for this to work):
 
     # Uncomment the following if you want Genie to create users if they don't exist already
