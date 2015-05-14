@@ -4,7 +4,7 @@ Also seeing the Dockerfile for the release will help understand the instructions
 
 ## Assumptions
 
-* These instructions are for the current Genie release 2.1.x.
+* These instructions are for the current Genie release 2.2.x.
 * Installation is happening on a Linux based system.
 
 ## Prerequisites
@@ -72,26 +72,25 @@ Verify that your system is setup right. It should look something like this when 
 
     $ cd genie
     $ ./gradlew --version
-
+    
     ------------------------------------------------------------
-    Gradle 1.12
+    Gradle 2.2.1
     ------------------------------------------------------------
-
-    Build time:   2014-04-29 09:24:31 UTC
+    
+    Build time:   2014-11-24 09:45:35 UTC
     Build number: none
-    Revision:     a831fa866d46cbee94e61a09af15f9dd95987421
-
-    Groovy:       1.8.6
+    Revision:     6fcb59c06f43a4e6b1bcb401f7686a8601a1fb4a
+    
+    Groovy:       2.3.6
     Ant:          Apache Ant(TM) version 1.9.3 compiled on December 23 2013
-    Ivy:          2.2.0
-    JVM:          1.8.0_31 (Oracle Corporation 25.31-b07)
-    OS:           Mac OS X 10.10.2 x86_64
+    JVM:          1.8.0_45 (Oracle Corporation 25.45-b02)
+    OS:           Mac OS X 10.10.3 x86_64
 
 Build Genie
 
     $ ./gradlew clean build
 
-A successful build should have this at the end
+A successful build should have something like this at the end
 
     BUILD SUCCESSFUL
 
@@ -120,7 +119,7 @@ Also if Tomcat already has a ROOT app in ```$CATALINA_HOME/webapps``` you should
 ### Make genie-jobs and download listing formatting
 
     mkdir $CATALINA_HOME/webapps/genie-jobs &&\
-    wget -q -P $CATALINA_HOME/conf 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/tomcat/conf/listings.xsl'
+    wget -q -P $CATALINA_HOME/conf 'https://raw.githubusercontent.com/Netflix/genie/{version}/root/apps/tomcat/conf/listings.xsl'
 
 ### Enable Listings in Tomcat
 
@@ -171,7 +170,7 @@ Default servlet should look something like this when you're done
 
 If you don't want to run against the in memory database, aren't using MySQL or your MySQL isn't running on localhost
 you'll need to modify the database configuration. Genie uses [Spring](http://spring.io/) for various functionality
-including the data access layer. Database connection information is stored in the genie-jpa.xml file.
+including the data access layer. Database connection information is stored in the ```genie-jpa.xml``` file.
 
 You'll find the file in ```$CATALINA_HOME/webapps/ROOT/WEB-INF/classes```
 
@@ -182,15 +181,34 @@ described below.
 
 ### Update Swagger Endpoint (Optional)
 
-Genie ships with integration with [Swagger](http://swagger.io/). By default the Swagger servlet endpoint is at
-```http://localhost:7001/genie/api-docs```. If you want your install of Genie to support the Swagger UI, located at
-```http://{genieHost}:{port}/docs/api```, you'll need to modify two things.
+Genie ships with integration with [Swagger](http://swagger.io/). By default the Swagger json is at
+```http://localhost:7001/genie/swagger.json```. If you want your install of Genie to support the Swagger UI, located at
+```http://{genieHost}:{port}/docs/api```, you'll need to modify two things if you want to bind the Swagger docs and 
+json to anything other than localhost.
 
-On line 53 of ```$CATALINA_HOME/webapps/ROOT/WEB-INF/web.xml``` modify ```http://localhost:7001/genie``` to match your
-hostname and port. Leave ```/genie``` on there as it is where the Genie REST endpoint is mounted.
+On line 19 of ```$CATALINA_HOME/webapps/ROOT/WEB-INF/classes/genie-swagger.xml``` modify ```localhost:7001``` to match 
+your hostname and port.
 
-Then in ```$CATALINA_HOME/webapps/ROOT/docs/api/index.html``` modify all occurrences of localhost and 7001 to match
-your deployment.
+Then in ```$CATALINA_HOME/webapps/ROOT/WEB-INF/lib``` you'll find ```genie-server-{version}.jar```. Take this jar and 
+copy it to somewhere like tmp and unzip it. ```jar xf genie-server-{version}.jar```. After the jar is unzipped you'll 
+find the documentation webpage in ```META-INF/resources/docs/api/index.html```. Modify all occurrences of localhost and 
+7001 to match your deployment. Zip the files back up into a jar. 
+
+The whole process described above should look something like this:
+
+    GENIE_SERVER_JAR_PATH=($CATALINA_HOME/webapps/ROOT/WEB-INF/lib/genie-server-*.jar)
+    GENIE_SERVER_JAR_NAME=$(basename ${GENIE_SERVER_JAR_PATH})
+    mkdir /tmp/genie-server
+    mv ${GENIE_SERVER_JAR_PATH} /tmp/genie-server/
+    pushd /tmp/genie-server/
+    jar xf ${GENIE_SERVER_JAR_NAME}
+    rm ${GENIE_SERVER_JAR_NAME}
+    sed -i "s/localhost/${EC2_PUBLIC_HOSTNAME}/g" META-INF/resources/docs/api/index.html
+    jar cf ${GENIE_SERVER_JAR_NAME} *
+    mv ${GENIE_SERVER_JAR_NAME} ${GENIE_SERVER_JAR_PATH}
+    popd
+    rm -rf /tmp/genie-server
+    sed -i "s/localhost/${EC2_PUBLIC_HOSTNAME}/g" $CATALINA_HOME/webapps/ROOT/WEB-INF/classes/genie-swagger.xml
 
 Once you've made these changes when you bring up Genie you can navigate to ```http://{genieHost}:{port}/docs/api``` to
 begin using the Swagger UI.
@@ -204,13 +222,13 @@ this location in the property file configuration in the next section.
 Download all the Genie scripts that are used to run jobs
 
     mkdir -p $GENIE_HOME &&\
-    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/genie/bin/jobkill.sh' &&\
+    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/root/apps/genie/bin/jobkill.sh' &&\
     chmod 755 $GENIE_HOME/jobkill.sh &&\
-    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/genie/bin/joblauncher.sh' &&\
+    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/root/apps/genie/bin/joblauncher.sh' &&\
     chmod 755 $GENIE_HOME/joblauncher.sh &&\
-    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/genie/bin/localCleanup.py' &&\
+    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/root/apps/genie/bin/localCleanup.py' &&\
     chmod 755 $GENIE_HOME/localCleanup.py &&\
-    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/genie-web/conf/system/apps/genie/bin/timeout3' &&\
+    wget -q -P $GENIE_HOME 'https://raw.githubusercontent.com/Netflix/genie/{version}/root/apps/genie/bin/timeout3' &&\
     chmod 755 $GENIE_HOME/timeout3
 
 On line 228 of ```joblauncher.sh``` you may have to modify the hadoop conf location. Older Hadoop distros have
