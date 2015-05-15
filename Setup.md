@@ -238,6 +238,10 @@ On line 228 of ```joblauncher.sh``` you may have to modify the hadoop conf locat
 
 Genie properties will be located in ```$CATALINA_HOME/webapps/ROOT/WEB-INF/classes/genie.properties```.
 
+Environment specific properties will be in ```$CATALINA_HOME/webapps/ROOT/WEB-INF/classes/genie-{env}.properties```. 
+These properties will be loaded by [Archaius](https://github.com/Netflix/archaius) using the 
+```archaius.deployment.environment``` property in ```CATALINA_OPTS```.
+
 You should review all the properties in the file but in particular pay attention to the following and set them as need
 be for your configuration.
 
