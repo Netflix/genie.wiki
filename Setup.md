@@ -266,7 +266,7 @@ properties in ```genie.properties``` if ```-Darchaius.deployment.environment=dev
 Spring profile to prod which will use the prod database connection to MySQL (unless this was modified above).
 
 ```
-export CATALINA_OPTS="-Dspring.profiles.active=prod -Darchaius.deployment.applicationId=genie -Darchaius.deployment.environment=dev"
+export CATALINA_OPTS="-Dspring.profiles.active=prod -Darchaius.deployment.applicationId=genie -Darchaius.deployment.environment=prod"
 ```
 
 If you are running in the cloud (AWS), you should also set ```-Dnetflix.datacenter=cloud```.
