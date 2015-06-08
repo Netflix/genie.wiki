@@ -77,7 +77,7 @@ objects returned.
 Job destruction also behaves differently depending on the type of job being launched. A KILL API call on the Job sends
 a SIGINT signal to the client of the job. The behavior will depend on how the client handles it.
 
-## Where Are My Logs?
+## Where are my logs?
 
 Look inside the outputURI of the job. All the job status information ends up in the standard error log. If you end up
 with a zero-byte stdout log and the job claims it is succeeded, you may just have run a query with no results - you can
@@ -85,3 +85,12 @@ look into the stderr logs to confirm.
 
 In summary, you should look at the stderr logs for the status of a running job during execution (to figure out the %
 done).
+
+## Why am I seeing javax.el errors when I try to run my application which uses the Genie client?
+
+Genie uses [Hibernate Validator](http://hibernate.org/validator/) for bean validation ([Issue]
+(https://github.com/Netflix/genie/issues/102)). Since Genie (and its client) generally run in a servlet container we 
+intentionally follow the model set by Hibernate for how it handles the Java Expression Langauge implementation. See the 
+[Hibernate Getting Started](http://hibernate.org/validator/documentation/getting-started/) for their take on the issue. 
+To fix your issue if you're running your application outside of a web container like Tomcat add a Expression Language 
+implementation to your classpath as in those instructions and you should be fine.
